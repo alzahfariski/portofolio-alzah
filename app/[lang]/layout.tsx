@@ -61,7 +61,7 @@ export default async function RootLayout({ children, params }: Props) {
 
   return (
     <html lang={lang} className={instrumentSans.variable}>
-      <body className="flex min-h-screen flex-col font-sans antialiased">
+      <body className="flex min-h-screen flex-col pb-20 font-sans sm:pb-0 antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}

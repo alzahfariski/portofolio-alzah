@@ -14,9 +14,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <Hero lang={lang} />
-      <FeaturedProjects lang={lang} />
       <Process lang={lang} />
       <Background lang={lang} />
+      <FeaturedProjects lang={lang} />
       <Contact lang={lang} />
     </>
   );

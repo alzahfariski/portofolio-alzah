@@ -1,39 +1,32 @@
-import Image from "next/image";
 import ExternalLink from "@/components/ExternalLink";
+import HeroPhone from "@/components/HeroPhone";
 import { SITE } from "@/config/site";
 import { TEXT, type Lang } from "@/lib/i18n";
-import portrait from "@/public/img/profile.png";
+
+const BUTTON =
+  "inline-flex min-h-13 items-center rounded-full px-7 font-medium transition-[background-color,scale] duration-300 ease-spring active:scale-[0.96]";
 
 export default function Hero({ lang }: { lang: Lang }) {
-  const t = TEXT[lang].hero;
-
   return (
-    <section className="container-page grid items-end gap-12 pt-10 pb-24 md:grid-cols-12 md:gap-8 md:pt-16 md:pb-36">
-      <div className="md:col-span-8">
+    <section className="container-page flex flex-col gap-16 pt-10 pb-24 md:flex-row md:items-center md:justify-between md:gap-10 md:pt-8 md:pb-36 lg:pr-24">
+      <div>
         <h1 className="text-[clamp(2.625rem,5.3vw,4.75rem)] leading-[1.02] tracking-[-0.04em]">
           {SITE.name}
           <span className="block text-muted">{SITE.role}</span>
         </h1>
-        <p className="mt-8 max-w-[36rem] text-lg text-muted md:text-xl md:leading-relaxed">{SITE.lead[lang]}</p>
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a
-            href={SITE.ctaUrl}
-            className="inline-flex min-h-12 items-center bg-ink px-7 font-medium text-white transition-colors hover:bg-black/75"
-          >
+        <p className="mt-8 max-w-[34rem] text-lg text-muted md:text-xl md:leading-relaxed">{SITE.lead[lang]}</p>
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <a href={SITE.ctaUrl} className={`${BUTTON} bg-ink text-white hover:bg-black/75`}>
             {SITE.ctaLabel[lang]}
           </a>
-          <ExternalLink href={SITE.cvUrl} className="link inline-flex min-h-12 items-center font-medium">
-            {t.cv}
+          <ExternalLink href={SITE.cvUrl} className={`${BUTTON} bg-[#f2f2f7] hover:bg-[#e5e5ea]`}>
+            {TEXT[lang].hero.cv}
           </ExternalLink>
         </div>
       </div>
-      <Image
-        src={portrait}
-        alt={t.portrait(SITE.name)}
-        preload
-        sizes="(max-width: 768px) 60vw, 400px"
-        className="aspect-4/5 w-3/5 max-w-sm object-cover md:col-span-4 md:w-full md:max-w-none"
-      />
+      <div className="flex w-full justify-center md:w-auto">
+        <HeroPhone lang={lang} />
+      </div>
     </section>
   );
 }

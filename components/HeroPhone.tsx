@@ -1,0 +1,51 @@
+import Image from "next/image";
+import Link from "next/link";
+import LockClock from "@/components/LockClock";
+import { FEATURED_IDS, SITE } from "@/config/site";
+import { getProjects } from "@/lib/firestore";
+import { firstSentence, formatYear } from "@/lib/format";
+import { localPath, TEXT, type Lang } from "@/lib/i18n";
+import portrait from "@/public/img/profile.png";
+
+// An iPhone lock screen: the portrait is the wallpaper, the first two featured projects are notifications.
+export default async function HeroPhone({ lang }: { lang: Lang }) {
+  const t = TEXT[lang];
+  const projects = await getProjects(lang);
+  const notifications = FEATURED_IDS.flatMap((id) => projects.find((project) => project.id === id) ?? []).slice(0, 2);
+
+  return (
+    <div className="relative aspect-[9/19] w-[18.5rem] max-w-full shrink-0 rounded-[3.25rem] bg-black p-2 shadow-2xl shadow-black/25">
+      <div className="relative h-full overflow-hidden rounded-[2.75rem] bg-linear-to-b from-[#7d7a72] to-[#928e86] to-28%">
+        {/* The top edge of the photo fades into the background, which leaves room for the clock. */}
+        <Image
+          src={portrait}
+          alt={t.hero.portrait(SITE.name)}
+          preload
+          sizes="410px"
+          className="absolute bottom-0 left-1/2 h-[76%] w-auto max-w-none -translate-x-[51%] mask-[linear-gradient(to_bottom,transparent,black_11%)]"
+        />
+        <span aria-hidden className="absolute top-2.5 left-1/2 h-6 w-20 -translate-x-1/2 rounded-full bg-black" />
+        <div className="absolute inset-x-0 top-12">
+          <LockClock lang={lang} />
+        </div>
+        <ul aria-label={t.featured.title} className="absolute inset-x-2.5 bottom-6 space-y-2">
+          {notifications.map((project, index) => (
+            <li key={project.id} className="animate-notify" style={{ animationDelay: `${500 + index * 180}ms` }}>
+              <Link
+                href={localPath(lang, `/project/${project.id}`)}
+                className="block rounded-3xl bg-white/75 px-4 py-3 text-[0.8125rem] leading-snug backdrop-blur-xl transition-[background-color,scale] duration-300 ease-spring hover:bg-white/90 active:scale-[0.97]"
+              >
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="truncate font-semibold">{project.title}</span>
+                  <span className="shrink-0 text-xs text-ink/70">{formatYear(project.year)}</span>
+                </span>
+                <span className="mt-0.5 line-clamp-2">{firstSentence(project.description)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <span aria-hidden className="absolute bottom-2 left-1/2 h-1 w-28 -translate-x-1/2 rounded-full bg-white/90" />
+      </div>
+    </div>
+  );
+}
