@@ -4,8 +4,8 @@ import { formatMonth, formatPeriodText, tidy } from "@/lib/format";
 
 function Group({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-judul`} className="grid gap-6 md:grid-cols-12 md:gap-8">
-      <h2 id={`${id}-judul`} className="text-3xl md:col-span-4 md:text-[2.75rem]">
+    <section id={id} aria-labelledby={`${id}-title`} className="grid gap-6 md:grid-cols-12 md:gap-8">
+      <h2 id={`${id}-title`} className="text-3xl md:col-span-4 md:text-[2.75rem]">
         {title}
       </h2>
       <ul className="md:col-span-8">{children}</ul>
@@ -30,7 +30,7 @@ export default async function Background() {
 
   return (
     <div className="container-page space-y-24 pb-24 md:space-y-32 md:pb-36">
-      <Group id="pengalaman" title="Pengalaman">
+      <Group id="experience" title="Experience">
         {experiences.map((item) => (
           <Row key={item.company} title={item.company} meta={item.location}>
             {item.work.map((work) => (
@@ -44,7 +44,7 @@ export default async function Background() {
           </Row>
         ))}
       </Group>
-      <Group id="pendidikan" title="Pendidikan">
+      <Group id="education" title="Education">
         {educations.map((item) => (
           <Row key={item.institution} title={tidy(item.institution)} meta={formatPeriodText(item.period)}>
             <p>{tidy(item.degree)}</p>

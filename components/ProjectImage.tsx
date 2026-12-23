@@ -7,8 +7,8 @@ interface ProjectImageProps {
   preload?: boolean;
 }
 
-// Gambar proyek persegi dengan judul tercetak di 15% bagian atas; potongan 6:5 ini membuang judulnya
-// tanpa memangkas produk.
+// Project images are square with the title printed in the top 15%; this 6:5 crop removes the title
+// without cutting off the product.
 export default function ProjectImage({ src, alt, sizes, preload }: ProjectImageProps) {
   return (
     <div className="relative aspect-6/5 overflow-hidden bg-white">

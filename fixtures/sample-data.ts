@@ -1,6 +1,6 @@
-// FIXTURE DATA ASLI untuk pengujian visual (SAMPLE_DATA=1). TANPA koneksi Firebase.
-// Disalin dari data publik situs live https://alzahfariski.vercel.app/ pada 21 Nov 2026 (hanya baca).
-// Tanggal apa adanya dari Firestore, tidak diperbaiki. Cara memperbarui: lihat README bagian "Fixture data asli".
+// REAL DATA COPY used when Firestore is unavailable, or on purpose with SAMPLE_DATA=1.
+// Copied from the public data of https://alzahfariski.vercel.app/ on 21 Nov 2026 (read only).
+// Dates are exactly as stored in Firestore.
 import type { CompanyExperience, Education } from "@/lib/types";
 
 export const sampleExperiences = [

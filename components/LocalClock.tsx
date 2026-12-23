@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-const formatter = new Intl.DateTimeFormat("id-ID", {
+const formatter = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
   timeZone: "Asia/Jakarta",
 });
 
-// Jam di Bengkulu (WIB). Baru terisi di browser supaya tidak berbeda dengan HTML dari server.
+// Time in Bengkulu (GMT+7). Filled in by the browser so it never differs from the server HTML.
 export default function LocalClock() {
-  const [time, setTime] = useState("--.--");
+  const [time, setTime] = useState("--:--");
 
   useEffect(() => {
     const update = () => setTime(formatter.format(new Date()));
@@ -20,5 +20,5 @@ export default function LocalClock() {
     return () => clearInterval(id);
   }, []);
 
-  return <span className="tabular-nums">Bengkulu, {time} WIB</span>;
+  return <span className="tabular-nums">Bengkulu, {time} (GMT+7)</span>;
 }

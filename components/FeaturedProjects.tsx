@@ -14,22 +14,22 @@ export default async function FeaturedProjects() {
   );
 
   return (
-    <section id="proyek" aria-labelledby="proyek-judul" className="container-page pb-24 md:pb-36">
+    <section id="projects" aria-labelledby="projects-title" className="container-page pb-24 md:pb-36">
       <div className="flex flex-wrap items-baseline justify-between gap-4 pb-8">
-        <h2 id="proyek-judul" className="text-3xl md:text-[2.75rem]">
-          Proyek pilihan
+        <h2 id="projects-title" className="text-3xl md:text-[2.75rem]">
+          Selected projects
         </h2>
         <Link href="/project" className="link inline-flex min-h-11 items-center font-medium">
-          Semua {projects.length} proyek
+          All {projects.length} projects
         </Link>
       </div>
       <ul>
         {featured.map(({ project, detail }) => {
           const facts = [
-            { label: "Klien", value: project.client },
-            { label: "Peran", value: detail?.role },
-            { label: "Teknologi", value: detail?.technologies?.map(tidy).join(", ") },
-            { label: "Tahun", value: formatYear(project.year) },
+            { label: "Client", value: project.client },
+            { label: "Role", value: detail?.role },
+            { label: "Technology", value: detail?.technologies?.map(tidy).join(", ") },
+            { label: "Year", value: formatYear(project.year) },
           ].filter((fact) => fact.value);
 
           return (
@@ -41,7 +41,7 @@ export default async function FeaturedProjects() {
                 <div className="md:order-2 md:col-span-7">
                   <ProjectImage
                     src={project.imageUrl}
-                    alt={`Tampilan ${project.title}`}
+                    alt={`${project.title} preview`}
                     sizes="(max-width: 768px) 100vw, 720px"
                   />
                 </div>
@@ -57,7 +57,7 @@ export default async function FeaturedProjects() {
                     ))}
                   </dl>
                   <span className="mt-8 inline-block font-medium underline decoration-line decoration-1 underline-offset-[0.35em] transition-colors group-hover:decoration-ink">
-                    Lihat proyek
+                    View project
                   </span>
                 </div>
               </Link>

@@ -4,7 +4,7 @@ import FeaturedProjects from "@/components/FeaturedProjects";
 import Hero from "@/components/Hero";
 import Process from "@/components/Process";
 
-// ISR: halaman dibuat ulang tiap 1 jam.
+// ISR: the page is regenerated every hour.
 export const revalidate = 3600;
 
 export default function Home() {

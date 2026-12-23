@@ -9,12 +9,12 @@ const CHANNELS = [
 
 export default function Contact() {
   return (
-    <section id="kontak" aria-labelledby="kontak-judul" className="container-page pb-24 md:pb-36">
+    <section id="contact" aria-labelledby="contact-title" className="container-page pb-24 md:pb-36">
       <div className="border-t border-ink pt-12 md:pt-16">
-        <h2 id="kontak-judul" className="text-3xl md:text-[2.75rem]">
-          Punya proyek untuk dibahas?
+        <h2 id="contact-title" className="text-3xl md:text-[2.75rem]">
+          Have a project to discuss?
         </h2>
-        <p className="mt-4 text-lg text-muted">Tulis singkat saja. Saya jawab lewat email atau WhatsApp.</p>
+        <p className="mt-4 text-lg text-muted">A short message is enough. I reply by email or WhatsApp.</p>
         <a
           href={SITE.ctaUrl}
           className="link mt-12 inline-block text-[clamp(1.375rem,5vw,4rem)] leading-tight font-medium tracking-[-0.035em]"

@@ -1,19 +1,19 @@
-// Setiap kalimat dirujuk ke deskripsi pengalaman yang sudah ada di situs; tanpa angka dan klaim hasil.
+// Every sentence is based on the experience descriptions in Firestore; no figures or result claims.
 const STEPS = [
-  { title: "Perancangan", text: "Merancang alur dan tampilan aplikasi (UI/UX) sebelum kode ditulis." },
+  { title: "Design", text: "Planning the app's flows and interface (UI/UX) before any code is written." },
   {
-    title: "Pembangunan",
-    text: "Membangun aplikasi mobile dengan Flutter dan web dengan Next.js atau Laravel, lengkap dengan API dan Firebase.",
+    title: "Development",
+    text: "Building mobile apps with Flutter and web apps with Next.js or Laravel, including APIs and Firebase.",
   },
-  { title: "Perilisan", text: "Merilis aplikasi ke Play Store dan App Store, dan menyiapkan alur CI/CD." },
-  { title: "Pemeliharaan", text: "Merawat dan memperbaiki aplikasi setelah rilis." },
+  { title: "Release", text: "Publishing apps to the Play Store and App Store, and setting up CI/CD workflows." },
+  { title: "Maintenance", text: "Maintaining and fixing apps after release." },
 ];
 
 export default function Process() {
   return (
-    <section aria-labelledby="proses-judul" className="container-page pb-24 md:pb-36">
-      <h2 id="proses-judul" className="max-w-3xl text-3xl md:text-[2.75rem]">
-        Satu orang, dari rancangan sampai pemeliharaan
+    <section aria-labelledby="process-title" className="container-page pb-24 md:pb-36">
+      <h2 id="process-title" className="max-w-3xl text-3xl md:text-[2.75rem]">
+        One person, from design to maintenance
       </h2>
       <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((step) => (

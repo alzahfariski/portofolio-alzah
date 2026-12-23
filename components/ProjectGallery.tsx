@@ -6,7 +6,7 @@ import ProjectImage from "@/components/ProjectImage";
 import { formatYear } from "@/lib/format";
 import type { Project } from "@/lib/types";
 
-const ALL = "Semua";
+const ALL = "All";
 
 export type GalleryProject = Pick<Project, "id" | "title" | "imageUrl" | "category" | "client" | "year">;
 
@@ -25,7 +25,7 @@ export default function ProjectGallery({ projects }: { projects: GalleryProject[
   return (
     <>
       <div className="flex flex-col gap-4 border-b border-line pb-5 md:flex-row md:items-center md:justify-between">
-        <div role="group" aria-label="Kategori" className="flex flex-wrap gap-x-6">
+        <div role="group" aria-label="Category" className="flex flex-wrap gap-x-6">
           {categories.map((item) => (
             <button
               key={item}
@@ -42,15 +42,15 @@ export default function ProjectGallery({ projects }: { projects: GalleryProject[
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Cari nama atau klien"
-          aria-label="Cari proyek"
+          placeholder="Search name or client"
+          aria-label="Search projects"
           className="h-11 w-full border border-line px-4 text-base placeholder:text-muted md:w-72"
         />
       </div>
       <p role="status" className="py-6 text-[0.9375rem] text-muted">
         {visible.length > 0
-          ? `${visible.length} proyek`
-          : "Tidak ada proyek yang cocok. Coba kata kunci atau kategori lain."}
+          ? `${visible.length} ${visible.length === 1 ? "project" : "projects"}`
+          : "No matching projects. Try another keyword or category."}
       </p>
       <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((project, index) => (

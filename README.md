@@ -1,19 +1,19 @@
-# Alzah Fariski, portofolio
+# Alzah Fariski, portfolio
 
-Situs portofolio [alzahfariski.vercel.app](https://alzahfariski.vercel.app), dibangun dengan Next.js 16, React 19, Tailwind CSS 4, dan Firestore.
+The portfolio site at [alzahfariski.vercel.app](https://alzahfariski.vercel.app), built with Next.js 16, React 19, Tailwind CSS 4, and Firestore.
 
-![Tampilan beranda](public/img/preview.png)
+![Home page](public/img/preview.png)
 
-## Menjalankan
+## Running locally
 
-Perlu Node.js 20.9 atau lebih baru.
+Requires Node.js 20.9 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buat berkas `.env` berisi konfigurasi Firebase:
+Create a `.env` file with the Firebase configuration:
 
 ```env
 NEXT_PUBLIC_FIREBASE_API_KEY=
@@ -24,25 +24,28 @@ NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
 NEXT_PUBLIC_FIREBASE_APP_ID=
 ```
 
-## Mengubah isi
+## Editing content
 
-| Yang diubah | Tempatnya |
+| What to change | Where |
 | --- | --- |
-| Nama, peran, kontak, tautan CV | `config/site.ts` |
-| Proyek pilihan di beranda | `FEATURED_IDS` di `config/site.ts` |
-| Proyek dan detailnya | Firestore: `projects`, `projectDetails` |
-| Pengalaman dan pendidikan | Firestore: `experiences`, `educations` |
-| Warna dan huruf | `app/globals.css` |
+| Name, role, contact details, CV link | `config/site.ts` |
+| Featured projects on the home page | `FEATURED_IDS` in `config/site.ts` |
+| Projects and their details | Firestore: `projects`, `projectDetails` |
+| Experience and education | Firestore: `experiences`, `educations` |
+| English versions of Indonesian Firestore text | `data/translations.json` |
+| Colors and typeface | `app/globals.css` |
 
-Halaman dibuat ulang paling lama satu jam setelah data Firestore berubah.
+Pages are regenerated within an hour of a visit after Firestore data changes.
 
-## Struktur
+Text written in English in Firestore is shown as is. `data/translations.json` maps exact Indonesian source text to English, so if you edit an Indonesian text in Firestore, update its entry too.
 
-- `app/`: beranda, daftar proyek (`/project`), dan detail proyek (`/project/[id]`)
-- `components/`: bagian halaman
-- `lib/firestore.ts`: semua pembacaan data, hanya di server
-- `lib/format.ts`: format tanggal (WIB) dan perapian ejaan
+## Structure
 
-## Salinan data lokal
+- `app/`: home, project list (`/project`), and project details (`/project/[id]`)
+- `components/`: page sections
+- `lib/firestore.ts`: all data reads, server only
+- `lib/format.ts`: date formatting (Jakarta time) and spelling fixes
 
-`data/projects-live.json` dan `fixtures/sample-data.ts` adalah salinan data publik per 21 Nov 2026. Salinan ini dipakai otomatis bila Firestore gagal dibaca, atau secara sengaja dengan `SAMPLE_DATA=1 npm run build`.
+## Local data copy
+
+`data/projects-live.json` and `fixtures/sample-data.ts` are copies of the public data as of 21 Nov 2026. They are used automatically when Firestore cannot be read, or on purpose with `SAMPLE_DATA=1 npm run build`.

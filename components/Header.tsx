@@ -2,9 +2,9 @@ import Link from "next/link";
 import { SITE } from "@/config/site";
 
 const LINKS = [
-  { label: "Proyek", href: "/project" },
-  { label: "Pengalaman", href: "/#pengalaman" },
-  { label: "Kontak", href: "/#kontak" },
+  { label: "Projects", href: "/project" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Header() {
@@ -14,7 +14,7 @@ export default function Header() {
         <Link href="/" className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap sm:text-[1.0625rem]">
           {SITE.name}
         </Link>
-        <nav aria-label="Utama">
+        <nav aria-label="Main">
           <ul className="flex gap-3 text-sm sm:gap-8 sm:text-[0.9375rem]">
             {LINKS.map((link) => (
               <li key={link.href}>

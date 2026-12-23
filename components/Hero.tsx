@@ -20,13 +20,13 @@ export default function Hero() {
             {SITE.ctaLabel}
           </a>
           <ExternalLink href={SITE.cvUrl} className="link inline-flex min-h-12 items-center font-medium">
-            Lihat CV (PDF)
+            View CV (PDF)
           </ExternalLink>
         </div>
       </div>
       <Image
         src={portrait}
-        alt={`Foto ${SITE.name}`}
+        alt={`Portrait of ${SITE.name}`}
         preload
         sizes="(max-width: 768px) 60vw, 400px"
         className="aspect-4/5 w-3/5 max-w-sm object-cover md:col-span-4 md:w-full md:max-w-none"

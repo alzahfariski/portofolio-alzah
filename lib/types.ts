@@ -1,4 +1,4 @@
-// Timestamp Firestore setelah diserialisasi.
+// A Firestore Timestamp after serialization.
 export interface Stamp {
   seconds: number;
   nanoseconds: number;
@@ -27,12 +27,12 @@ export interface Education {
   activities?: string[];
 }
 
-// Hanya id, title, dan imageUrl yang selalu ada di Firestore.
+// Only id, title, and imageUrl are always present in Firestore.
 export interface Project {
   id: string;
   title: string;
   imageUrl: string;
-  description?: string;
+  description?: string | null;
   category?: string | null;
   client?: string | null;
   tags?: string[];

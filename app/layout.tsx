@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description: SITE.description,
     url: "/",
     siteName: SITE.name,
-    locale: "id_ID",
+    locale: "en_US",
     type: "website",
     images: [ogImage],
   },
@@ -47,7 +47,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={instrumentSans.variable}>
+    <html lang="en" className={instrumentSans.variable}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <script
           type="application/ld+json"
