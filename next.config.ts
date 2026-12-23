@@ -10,6 +10,19 @@ const nextConfig: NextConfig = {
     ],
     formats: ["image/avif", "image/webp"],
   },
+  // English is served without a prefix, Indonesian under /id.
+  async redirects() {
+    return [
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/", destination: "/en" },
+      { source: "/:path((?!(?:id|en)(?:/|$)|_next/).*)", destination: "/en/:path" },
+    ];
+  },
   async headers() {
     return [
       {

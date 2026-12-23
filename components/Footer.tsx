@@ -1,6 +1,7 @@
 import ExternalLink from "@/components/ExternalLink";
 import LocalClock from "@/components/LocalClock";
 import { SITE } from "@/config/site";
+import type { Lang } from "@/lib/i18n";
 
 const LINKS = [
   { label: "LinkedIn", href: SITE.linkedinUrl },
@@ -8,14 +9,14 @@ const LINKS = [
   { label: "Instagram", href: SITE.instagramUrl },
 ];
 
-export default function Footer() {
+export default function Footer({ lang }: { lang: Lang }) {
   return (
     <footer className="container-page">
       <div className="flex flex-col gap-3 border-t border-line py-8 text-[0.9375rem] text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {SITE.name}
         </p>
-        <LocalClock />
+        <LocalClock lang={lang} />
         <ul className="flex gap-6">
           {LINKS.map((link) => (
             <li key={link.href}>

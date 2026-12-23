@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { getEducation, getExperiences } from "@/lib/firestore";
 import { formatMonth, formatPeriodText, tidy } from "@/lib/format";
+import { TEXT, type Lang } from "@/lib/i18n";
 
 function Group({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -25,33 +26,34 @@ function Row({ title, meta, children }: { title: string; meta?: string; children
   );
 }
 
-export default async function Background() {
-  const [experiences, educations] = await Promise.all([getExperiences(), getEducation()]);
+export default async function Background({ lang }: { lang: Lang }) {
+  const t = TEXT[lang].background;
+  const [experiences, educations] = await Promise.all([getExperiences(lang), getEducation(lang)]);
 
   return (
     <div className="container-page space-y-24 pb-24 md:space-y-32 md:pb-36">
-      <Group id="experience" title="Experience">
+      <Group id="experience" title={t.experience}>
         {experiences.map((item) => (
           <Row key={item.company} title={item.company} meta={item.location}>
             {item.work.map((work) => (
               <div key={`${work.role}-${work.periodStart.seconds}`}>
                 <p>{work.role}</p>
                 <p className="text-[0.9375rem] text-muted">
-                  {formatMonth(work.periodStart)} – {formatMonth(work.periodEnd)}
+                  {formatMonth(work.periodStart, lang)} – {formatMonth(work.periodEnd, lang)}
                 </p>
               </div>
             ))}
           </Row>
         ))}
       </Group>
-      <Group id="education" title="Education">
+      <Group id="education" title={t.education}>
         {educations.map((item) => (
-          <Row key={item.institution} title={tidy(item.institution)} meta={formatPeriodText(item.period)}>
-            <p>{tidy(item.degree)}</p>
+          <Row key={item.institution} title={tidy(item.institution, lang)} meta={formatPeriodText(item.period, lang)}>
+            <p>{tidy(item.degree, lang)}</p>
             {item.activities && item.activities.length > 0 && (
               <ul className="space-y-1 text-[0.9375rem] text-muted">
                 {item.activities.map((activity) => (
-                  <li key={activity}>{tidy(activity)}</li>
+                  <li key={activity}>{tidy(activity, lang)}</li>
                 ))}
               </ul>
             )}
