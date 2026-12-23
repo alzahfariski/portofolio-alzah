@@ -2,20 +2,23 @@
 
 import { useEffect, useState } from "react";
 
-// Jam lokal Bengkulu (WIB, UTC+7). Kosong saat render server supaya tidak beda dengan browser.
+const formatter = new Intl.DateTimeFormat("id-ID", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "Asia/Jakarta",
+});
+
+// Jam di Bengkulu (WIB). Baru terisi di browser supaya tidak berbeda dengan HTML dari server.
 export default function LocalClock() {
-  const [t, setT] = useState("");
+  const [time, setTime] = useState("--.--");
+
   useEffect(() => {
-    const f = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta" });
-    const upd = () => setT(f.format(new Date()).replace(".", ":"));
-    upd();
-    const id = setInterval(upd, 20000);
+    const update = () => setTime(formatter.format(new Date()));
+    update();
+    const id = setInterval(update, 20_000);
     return () => clearInterval(id);
   }, []);
-  return (
-    <span className="clock mono-label" role="timer" aria-label={t ? `Jam di Bengkulu ${t} WIB` : "Jam di Bengkulu"}>
-      <i aria-hidden="true" />
-      Bengkulu {t || "--:--"} WIB
-    </span>
-  );
+
+  return <span className="tabular-nums">Bengkulu, {time} WIB</span>;
 }

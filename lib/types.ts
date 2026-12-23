@@ -1,72 +1,49 @@
-import { Timestamp } from "firebase/firestore";
-
-export type BentoGridSize =
-  | "col-span-1"
-  | "col-span-2"
-  | "row-span-1"
-  | "row-span-2";
-
-export interface UserProfile {
-  name: string;
-  title: string;
-  email: string;
-  whatsapp: string;
-  location: string;
-  bio: string;
-  skills: {
-    name: string;
-    imageUrl: string;
-  }[];
-  socials: {
-    imageUrl: string;
-    linkUrl: string;
-  }[];
+// Timestamp Firestore setelah diserialisasi.
+export interface Stamp {
+  seconds: number;
+  nanoseconds: number;
 }
 
 export interface WorkExperience {
   role: string;
   description: string;
-  imageUrl: string[];
-  periodStart: Timestamp;
-  periodEnd: Timestamp | null;
+  periodStart: Stamp;
+  periodEnd: Stamp | null;
 }
 
 export interface CompanyExperience {
   company: string;
-  imageUrl: string;
   location: string;
   type: "Remote" | "Office" | "Hybrid";
-  periodStart: Timestamp;
-  periodEnd: Timestamp | null;
+  periodStart: Stamp;
+  periodEnd: Stamp | null;
   work: WorkExperience[];
 }
 
 export interface Education {
   institution: string;
-  imageUrl: string;
-  period: string;
-  gpa: string;
-  description: string;
+  period?: string;
   degree: string;
-  activities: string[];
+  activities?: string[];
 }
 
+// Hanya id, title, dan imageUrl yang selalu ada di Firestore.
 export interface Project {
-  id?: string;
+  id: string;
   title: string;
-  description: string;
-  category: string;
   imageUrl: string;
-  tags: string[];
-  linkUrl: string;
-  year: string;
+  description?: string;
+  category?: string | null;
+  client?: string | null;
+  tags?: string[];
+  linkUrl?: string;
+  year?: Stamp | null;
 }
 
-export interface ProjectDetail extends Project {
+export interface ProjectDetail {
   fullDescription?: string;
   gallery?: string[];
   role?: string;
-  client?: string;
   duration?: string;
   technologies?: string[];
   features?: string[];

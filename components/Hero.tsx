@@ -1,44 +1,36 @@
+import Image from "next/image";
+import ExternalLink from "@/components/ExternalLink";
 import { SITE } from "@/config/site";
-import StatusPill from "@/components/StatusPill";
-import ContactGrid from "@/components/ContactGrid";
-import ExperienceList from "@/components/ExperienceList";
-import type { CompanyExperience, Education } from "@/lib/types";
+import portrait from "@/public/img/profile.png";
 
-export default function Hero({
-  experiences,
-  educations,
-}: {
-  experiences: CompanyExperience[] | null;
-  educations: Education[] | null;
-}) {
+export default function Hero() {
   return (
-    <section className="wrap hero" id="atas">
-      <div className="idb">
-        <StatusPill />
-        <p className="role">
-          <span>{SITE.role.split(" ")[0]}</span> {SITE.role.split(" ").slice(1).join(" ")}
-        </p>
-        <h1>
-          <span>{SITE.nameFirst}</span>
-          <span>
-            <mark>{SITE.nameLast}</mark>
-          </span>
+    <section className="container-page grid items-end gap-12 pt-10 pb-24 md:grid-cols-12 md:gap-8 md:pt-16 md:pb-36">
+      <div className="md:col-span-8">
+        <h1 className="text-[clamp(2.625rem,5.3vw,4.75rem)] leading-[1.02] tracking-[-0.04em]">
+          {SITE.name}
+          <span className="block text-muted">{SITE.role}</span>
         </h1>
-        <p className="lead">{SITE.lead}</p>
-        <div className="btns">
-          <a className="btn p" href={SITE.ctaUrl}>
+        <p className="mt-8 max-w-[36rem] text-lg text-muted md:text-xl md:leading-relaxed">{SITE.lead}</p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a
+            href={SITE.ctaUrl}
+            className="inline-flex min-h-12 items-center bg-ink px-7 font-medium text-white transition-colors hover:bg-black/75"
+          >
             {SITE.ctaLabel}
           </a>
-          <a className="cvb" href={SITE.cvUrl} target="_blank" rel="noopener noreferrer">
-            <i aria-hidden="true" />
-            <span>
-              Lihat CV<small className="mono-label">PDF</small>
-            </span>
-          </a>
+          <ExternalLink href={SITE.cvUrl} className="link inline-flex min-h-12 items-center font-medium">
+            Lihat CV (PDF)
+          </ExternalLink>
         </div>
-        <ContactGrid />
       </div>
-      <ExperienceList experiences={experiences} educations={educations} />
+      <Image
+        src={portrait}
+        alt={`Foto ${SITE.name}`}
+        preload
+        sizes="(max-width: 768px) 60vw, 400px"
+        className="aspect-4/5 w-3/5 max-w-sm object-cover md:col-span-4 md:w-full md:max-w-none"
+      />
     </section>
   );
 }

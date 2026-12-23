@@ -1,27 +1,28 @@
 import Link from "next/link";
 import { SITE } from "@/config/site";
-import LocalClock from "@/components/LocalClock";
 
-const links = [
-  { name: "Home", href: "/"},
-  { name: "Masterpiece", href: "/#masterpiece" },
-  { name: "Contact", href: "/#contact" },
+const LINKS = [
+  { label: "Proyek", href: "/project" },
+  { label: "Pengalaman", href: "/#pengalaman" },
+  { label: "Kontak", href: "/#kontak" },
 ];
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-garis bg-krem">
-      <div className="mx-auto flex h-16 max-w-295 items-center justify-between px-(--gutter)">
-        <LocalClock />
+    <header className="sticky top-0 z-30 bg-white">
+      <div className="container-page flex h-16 items-center justify-between gap-3">
+        <Link href="/" className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap sm:text-[1.0625rem]">
+          {SITE.name}
+        </Link>
         <nav aria-label="Utama">
-          <ul className="-mr-3.5 flex list-none items-center gap-2 p-0 text-base font-semibold">
-            {links.map((l) => (
-              <li key={l.href}>
+          <ul className="flex gap-3 text-sm sm:gap-8 sm:text-[0.9375rem]">
+            {LINKS.map((link) => (
+              <li key={link.href}>
                 <Link
-                  href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-[10px] px-3.5 no-underline hover:bg-sorot"
+                  href={link.href}
+                  className="inline-flex min-h-11 items-center text-muted transition-colors hover:text-ink"
                 >
-                  {l.name}
+                  {link.label}
                 </Link>
               </li>
             ))}

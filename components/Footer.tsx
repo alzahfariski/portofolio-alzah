@@ -1,31 +1,30 @@
+import ExternalLink from "@/components/ExternalLink";
+import LocalClock from "@/components/LocalClock";
 import { SITE } from "@/config/site";
 
-const links = [
+const LINKS = [
   { label: "LinkedIn", href: SITE.linkedinUrl },
   { label: "GitHub", href: SITE.githubUrl },
   { label: "Instagram", href: SITE.instagramUrl },
-  { label: "CV (PDF)", href: SITE.cvUrl },
 ];
 
 export default function Footer() {
-  const year = new Date().getFullYear();
   return (
-    <footer className="mx-auto w-full max-w-[1180px] px-[var(--gutter)] pb-10 text-[15px] text-tinta-lembut">
-      <div className="flex flex-col gap-2 border-t border-garis pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <span>
-          © {year} {SITE.name}
-        </span>
-        <ul className="flex list-none flex-wrap gap-x-5 p-0 font-semibold">
-          {links.map((l) => (
-            <li key={l.label}>
-              <a
-                className="inline-flex min-h-11 items-center"
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
+    <footer className="container-page">
+      <div className="flex flex-col gap-3 border-t border-line py-8 text-[0.9375rem] text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {SITE.name}
+        </p>
+        <LocalClock />
+        <ul className="flex gap-6">
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <ExternalLink
+                href={link.href}
+                className="inline-flex min-h-11 items-center transition-colors hover:text-ink"
               >
-                {l.label}
-              </a>
+                {link.label}
+              </ExternalLink>
             </li>
           ))}
         </ul>
