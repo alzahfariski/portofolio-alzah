@@ -5,7 +5,6 @@ import "./gaya.css";
 import Bukti from "@/components/Bukti";
 import SmoothScroll from "@/components/SmoothScroll";
 import KaryaSection from "@/components/KaryaSection";
-import ProjectFan from "@/components/ProjectFan";
 import Siklus from "@/components/Siklus";
 import Closing from "@/components/Closing";
 import Hero from "@/components/Hero";
@@ -35,11 +34,6 @@ export default async function Home() {
       </div>
       <div className="band t-siklus">
         <Siklus />
-      </div>
-      <div className="band t-kipas">
-        <section className="wrap fansec" aria-label="Pintasan ke karya pilihan">
-          <ProjectFan />
-        </section>
       </div>
       <div className="band t-karya">
         <KaryaSection />
