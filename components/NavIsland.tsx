@@ -91,13 +91,13 @@ export default function NavIsland({ lang }: { lang: Lang }) {
     >
       <span
         aria-hidden
-        className="absolute inset-0 glass animate-island-open rounded-full"
+        className="absolute inset-0 glass rounded-full"
       />
       <ul
         ref={list}
         onPointerLeave={rest}
         onBlur={rest}
-        className="relative flex animate-island-labels text-[0.9375rem] font-medium"
+        className="relative flex text-[0.9375rem] font-medium"
       >
         <li
           ref={highlight}

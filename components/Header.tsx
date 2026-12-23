@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeaderIntro from "@/components/HeaderIntro";
 import LanguageToggle from "@/components/LanguageToggle";
 import NavIsland from "@/components/NavIsland";
 import { SITE } from "@/config/site";
@@ -13,17 +14,18 @@ export default function Header({ lang }: { lang: Lang }) {
       <div className="container-page grid grid-cols-[1fr_auto] items-center gap-x-6 pt-3 sm:h-20 sm:grid-cols-[1fr_auto_1fr] sm:pt-0">
         <Link
           href={localPath(lang, "/")}
-          className="glass inline-flex min-h-11 items-center justify-self-start rounded-full px-4 sm:-ml-4 text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap"
+          className="intro-part glass inline-flex min-h-11 items-center justify-self-start rounded-full px-4 sm:-ml-4 text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap"
         >
           {SITE.name}
         </Link>
-        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 sm:static sm:translate-x-0">
+        <div className="intro-part fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 sm:static sm:translate-x-0">
           <NavIsland lang={lang} />
         </div>
-        <div className="justify-self-end">
+        <div className="intro-part justify-self-end">
           <LanguageToggle key={lang} lang={lang} />
         </div>
       </div>
+      <HeaderIntro lang={lang} />
     </header>
   );
 }
