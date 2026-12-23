@@ -3,7 +3,8 @@ import { Instrument_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { SITE } from "@/config/site";
-import "./globals.css";
+import { alternates, LANGS, LOCALE, localPath, toLang } from "@/lib/i18n";
+import "../globals.css";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -19,22 +20,32 @@ const ogImage = {
   alt: `${SITE.name}, ${SITE.role}`,
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
-  title: { default: title, template: `%s | ${SITE.name}` },
-  description: SITE.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title,
-    description: SITE.description,
-    url: "/",
-    siteName: SITE.name,
-    locale: "en_US",
-    type: "website",
-    images: [ogImage],
-  },
-  twitter: { card: "summary_large_image" },
-};
+type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
+
+export function generateStaticParams() {
+  return LANGS.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const lang = toLang((await params).lang);
+  const description = SITE.description[lang];
+  return {
+    metadataBase: new URL(SITE.url),
+    title: { default: title, template: `%s | ${SITE.name}` },
+    description,
+    alternates: alternates(lang, "/"),
+    openGraph: {
+      title,
+      description,
+      url: localPath(lang, "/"),
+      siteName: SITE.name,
+      locale: LOCALE[lang],
+      type: "website",
+      images: [ogImage],
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -45,17 +56,19 @@ const personJsonLd = {
   sameAs: [SITE.linkedinUrl, SITE.githubUrl, SITE.instagramUrl],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children, params }: Props) {
+  const lang = toLang((await params).lang);
+
   return (
-    <html lang="en" className={instrumentSans.variable}>
+    <html lang={lang} className={instrumentSans.variable}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
-        <Header />
+        <Header lang={lang} />
         <main className="grow">{children}</main>
-        <Footer />
+        <Footer lang={lang} />
       </body>
     </html>
   );

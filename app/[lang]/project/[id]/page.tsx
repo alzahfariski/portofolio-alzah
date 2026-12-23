@@ -7,55 +7,65 @@ import ProjectImage from "@/components/ProjectImage";
 import { SITE } from "@/config/site";
 import { getProjectDetail, getProjects } from "@/lib/firestore";
 import { firstSentence, formatYear, tidy } from "@/lib/format";
+import { alternates, DEFAULT_LANG, LOCALE, localPath, TEXT, toLang } from "@/lib/i18n";
 
 export const revalidate = 3600;
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ lang: string; id: string }> };
 
 export async function generateStaticParams() {
-  return (await getProjects()).map(({ id }) => ({ id }));
+  return (await getProjects(DEFAULT_LANG)).map(({ id }) => ({ id }));
 }
 
 async function findProject({ params }: Props) {
-  const { id } = await params;
-  return (await getProjects()).find((project) => project.id === id) ?? notFound();
+  const { lang: value, id } = await params;
+  const lang = toLang(value);
+  const project = (await getProjects(lang)).find((item) => item.id === id) ?? notFound();
+  return { lang, project };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const project = await findProject(props);
-  const description = firstSentence(project.description) || `${project.title}, a project by ${SITE.name}.`;
-  const url = `/project/${project.id}`;
+  const { lang, project } = await findProject(props);
+  const description = firstSentence(project.description) || TEXT[lang].project.description(project.title, SITE.name);
+  const path = `/project/${project.id}`;
   return {
     title: project.title,
     description,
-    alternates: { canonical: url },
-    openGraph: { title: project.title, description, url, images: ["/og/alzah-fariski-og.png"] },
+    alternates: alternates(lang, path),
+    openGraph: {
+      title: project.title,
+      description,
+      url: localPath(lang, path),
+      locale: LOCALE[lang],
+      images: ["/og/alzah-fariski-og.png"],
+    },
   };
 }
 
 export default async function ProjectPage(props: Props) {
-  const project = await findProject(props);
-  const detail = await getProjectDetail(project.id);
+  const { lang, project } = await findProject(props);
+  const detail = await getProjectDetail(project.id, lang);
+  const t = TEXT[lang].project;
 
-  const description = tidy(detail?.fullDescription || project.description || "");
+  const description = tidy(detail?.fullDescription || project.description || "", lang);
   // Some linkUrl values in Firestore are only placeholder text ("project").
   const link = project.linkUrl?.startsWith("https://") ? project.linkUrl : null;
   const facts = [
-    { label: "Client", value: project.client },
-    { label: "Role", value: detail?.role },
-    { label: "Category", value: project.category },
-    { label: "Duration", value: detail?.duration },
-    { label: "Year", value: formatYear(project.year) },
-    { label: "Technology", value: detail?.technologies?.map(tidy).join(", ") },
+    { label: t.client, value: project.client },
+    { label: t.role, value: detail?.role },
+    { label: t.category, value: project.category },
+    { label: t.duration, value: detail?.duration },
+    { label: t.year, value: formatYear(project.year) },
+    { label: t.technology, value: detail?.technologies?.map((item) => tidy(item, lang)).join(", ") },
   ].filter((fact) => fact.value);
 
   return (
     <article className="container-page pt-6 pb-24 md:pt-10 md:pb-36">
       <Link
-        href="/project"
+        href={localPath(lang, "/project")}
         className="inline-flex min-h-11 items-center text-[0.9375rem] text-muted transition-colors hover:text-ink"
       >
-        ← All projects
+        ← {t.back}
       </Link>
       <h1 className="mt-6 max-w-5xl text-[clamp(2.375rem,5.6vw,4.75rem)] leading-[1.04] tracking-[-0.04em]">
         {project.title}
@@ -63,7 +73,7 @@ export default async function ProjectPage(props: Props) {
       <div className="mx-auto my-10 max-w-3xl md:my-14">
         <ProjectImage
           src={project.imageUrl}
-          alt={`${project.title} preview`}
+          alt={t.preview(project.title)}
           sizes="(max-width: 768px) 100vw, 768px"
           preload
         />
@@ -83,7 +93,7 @@ export default async function ProjectPage(props: Props) {
               href={link}
               className="mt-8 inline-flex min-h-12 items-center bg-ink px-7 font-medium text-white transition-colors hover:bg-black/75"
             >
-              Open project
+              {t.open}
             </ExternalLink>
           )}
         </div>
@@ -91,7 +101,7 @@ export default async function ProjectPage(props: Props) {
           {description && <p className="text-lg whitespace-pre-line md:text-xl md:leading-relaxed">{description}</p>}
           {detail?.features && detail.features.length > 0 && (
             <section className="mt-14">
-              <h2 className="text-2xl">Key features</h2>
+              <h2 className="text-2xl">{t.features}</h2>
               <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
                 {detail.features.map((feature) => (
                   <li key={feature} className="border-t border-line py-3">
@@ -105,13 +115,13 @@ export default async function ProjectPage(props: Props) {
       </div>
       {detail?.gallery && detail.gallery.length > 0 && (
         <section className="mt-20 md:mt-28">
-          <h2 className="text-2xl">Gallery</h2>
+          <h2 className="text-2xl">{t.gallery}</h2>
           <ul className="mt-8 grid items-start gap-8 sm:grid-cols-2">
             {detail.gallery.map((src, index) => (
               <li key={src} className="border border-line">
                 <Image
                   src={src}
-                  alt={`${project.title}, screen ${index + 1}`}
+                  alt={t.screen(project.title, index + 1)}
                   width={1200}
                   height={800}
                   sizes="(max-width: 640px) 100vw, 600px"
