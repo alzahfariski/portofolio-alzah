@@ -5,7 +5,7 @@
 export const SITE = {
   url: "https://alzahfariski.vercel.app",
   name: "Alzah Fariski",
-  role: "End-to-End Software Developer",
+  role: "Software Dev",
   lead: {
     en: "I design, build, ship, and maintain mobile and web apps, handling every step from the first design to deployment and maintenance.",
     id: "Saya merancang, membangun, merilis, dan merawat aplikasi mobile dan web, dari perancangan sampai deployment dan pemeliharaan, dalam satu tangan.",

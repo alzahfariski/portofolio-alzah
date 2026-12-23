@@ -1,21 +1,26 @@
 import ExternalLink from "@/components/ExternalLink";
 import HeroPhone from "@/components/HeroPhone";
+import PhoneStage from "@/components/PhoneStage";
+import Process from "@/components/Process";
 import { SITE } from "@/config/site";
 import { TEXT, type Lang } from "@/lib/i18n";
 
 const BUTTON =
   "inline-flex min-h-13 items-center rounded-full px-7 font-medium transition-[background-color,scale] duration-300 ease-spring active:scale-[0.96]";
 
+// The hero, with the process steps below it. From tablets up both share the phone: it stays in the left column
+// while the text on the right scrolls. On phones everything is one column and the phone scrolls away.
 export default function Hero({ lang }: { lang: Lang }) {
   return (
-    <section className="container-page flex flex-col gap-16 pt-10 pb-24 md:flex-row md:items-center md:justify-between md:gap-10 md:pt-8 md:pb-36 lg:pr-24">
-      <div>
+    // The limited text column keeps phone and text centered as one group.
+    <PhoneStage className="container-page md:grid md:grid-cols-[auto_minmax(0,1fr)] md:gap-x-10 md:pt-8 lg:grid-cols-[auto_minmax(0,min(46vw,41rem))] lg:justify-center lg:gap-x-28">
+      <section className="pt-10 text-center md:col-start-2 md:flex md:min-h-[max(39rem,calc(100dvh-9rem))] md:flex-col md:justify-center md:pt-0 md:text-left">
         <h1 className="text-[clamp(2.625rem,5.3vw,4.75rem)] leading-[1.02] tracking-[-0.04em]">
           {SITE.name}
           <span className="block text-muted">{SITE.role}</span>
         </h1>
-        <p className="mt-8 max-w-[34rem] text-lg text-muted md:text-xl md:leading-relaxed">{SITE.lead[lang]}</p>
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <p className="mx-auto mt-8 max-w-[34rem] md:mx-0 text-lg text-muted md:text-xl md:leading-relaxed">{SITE.lead[lang]}</p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 md:justify-start">
           <a href={SITE.ctaUrl} className={`${BUTTON} bg-ink text-white hover:bg-black/75`}>
             {SITE.ctaLabel[lang]}
           </a>
@@ -23,10 +28,16 @@ export default function Hero({ lang }: { lang: Lang }) {
             {TEXT[lang].hero.cv}
           </ExternalLink>
         </div>
+      </section>
+      <div className="flex justify-center py-16 md:col-start-1 md:row-span-2 md:row-start-1 md:block md:pt-0 md:pb-36">
+        {/* Centered in the window below the header; never behind it. */}
+        <div className="max-w-full md:sticky md:top-[max(5.5rem,calc(50dvh-17.5rem))]">
+          <HeroPhone lang={lang} />
+        </div>
       </div>
-      <div className="flex w-full justify-center md:w-auto">
-        <HeroPhone lang={lang} />
+      <div className="md:col-start-2">
+        <Process lang={lang} />
       </div>
-    </section>
+    </PhoneStage>
   );
 }

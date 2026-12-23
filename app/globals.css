@@ -6,6 +6,7 @@
   --color-line: #e5e5e5;
   --font-sans: var(--font-instrument-sans), "Helvetica Neue", Arial, sans-serif;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-tab: tab 9s ease-in-out infinite;
   --animate-split: split 1100ms both;
   --animate-droplet: droplet 1100ms both;
   --animate-intro-out: intro-out 250ms ease-out 1050ms both;
@@ -58,6 +59,21 @@
   @keyframes intro-in {
     from {
       opacity: 0;
+    }
+  }
+
+  /* Three editor tabs taking turns, each a third of the time. */
+  @keyframes tab {
+    0%,
+    30% {
+      opacity: 1;
+    }
+    33.3%,
+    96.7% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
     }
   }
 

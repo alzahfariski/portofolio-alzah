@@ -33,19 +33,62 @@ export function alternates(lang: Lang, path: string) {
 
 const en = {
   nav: { label: "Main", language: "Language", projects: "Projects", experience: "Experience", contact: "Contact" },
-  hero: { cv: "View CV (PDF)", portrait: (name: string) => `Portrait of ${name}` },
+  hero: { cv: "View CV (PDF)", greeting: "Hello, I'm Alzah", contact: "Contact Alzah" },
   featured: { title: "Selected projects", all: (count: number) => `All ${count} projects`, view: "View project" },
   process: {
     title: "One person, from design to maintenance",
+    apps: ["Design", "Code", "Release", "App"],
+    screens: {
+      flow: "Flow",
+      interface: "Interface",
+      connected: "Connected",
+      version: "Version 1.0",
+      stores: "Stores",
+      published: "Published",
+      today: "Today",
+      progress: "2 of 3 done",
+      tasks: ["Morning walk", "Read 10 pages", "Drink water"],
+      bug: { title: "Bug reported", text: "A button does not respond" },
+      fix: { title: "Update installed", text: "Bug fixed, app running" },
+    },
     // Every sentence is based on the experience descriptions in Firestore; no figures or result claims.
     steps: [
-      { title: "Design", text: "Planning the app's flows and interface (UI/UX) before any code is written." },
+      {
+        title: "Design",
+        text: "Planning the app's flows and interface (UI/UX) before any code is written.",
+        details: [
+          { title: "Technical roadmap", text: "Business needs turned into a plan" },
+          { title: "UI/UX flow", text: "The screens and how they connect" },
+          { title: "MVP prototype", text: "Modular parts, ready to grow" },
+        ],
+      },
       {
         title: "Development",
         text: "Building mobile apps with Flutter and web apps with Next.js or Laravel, including APIs and Firebase.",
+        details: [
+          { title: "Mobile apps", text: "Flutter for Android and iOS" },
+          { title: "Web apps", text: "Next.js and Laravel" },
+          { title: "Backend", text: "REST APIs, secure sign-in, and Firebase" },
+        ],
       },
-      { title: "Release", text: "Publishing apps to the Play Store and App Store, and setting up CI/CD workflows." },
-      { title: "Maintenance", text: "Maintaining and fixing apps after release." },
+      {
+        title: "Release",
+        text: "Publishing apps to the Play Store and App Store, and setting up CI/CD workflows.",
+        details: [
+          { title: "App stores", text: "Play Store and App Store" },
+          { title: "CI/CD", text: "Workflows for building and releasing" },
+          { title: "Web deployment", text: "Websites and web apps online" },
+        ],
+      },
+      {
+        title: "Maintenance",
+        text: "Maintaining and fixing apps after release.",
+        details: [
+          { title: "Performance", text: "Loading time and responsiveness" },
+          { title: "Memory and battery", text: "Lighter use on the device" },
+          { title: "App updates", text: "Fixes released to the stores" },
+        ],
+      },
     ],
   },
   background: { experience: "Experience", education: "Education" },
@@ -84,18 +127,61 @@ const en = {
 
 const id: typeof en = {
   nav: { label: "Utama", language: "Bahasa", projects: "Proyek", experience: "Pengalaman", contact: "Kontak" },
-  hero: { cv: "Lihat CV (PDF)", portrait: (name) => `Foto ${name}` },
+  hero: { cv: "Lihat CV (PDF)", greeting: "Halo, saya Alzah", contact: "Hubungi Alzah" },
   featured: { title: "Proyek pilihan", all: (count) => `Semua ${count} proyek`, view: "Lihat proyek" },
   process: {
     title: "Satu orang, dari rancangan sampai pemeliharaan",
+    apps: ["Desain", "Kode", "Rilis", "Aplikasi"],
+    screens: {
+      flow: "Alur",
+      interface: "Tampilan",
+      connected: "Terhubung",
+      version: "Versi 1.0",
+      stores: "Toko aplikasi",
+      published: "Sudah terbit",
+      today: "Hari ini",
+      progress: "2 dari 3 selesai",
+      tasks: ["Jalan pagi", "Baca 10 halaman", "Minum air"],
+      bug: { title: "Laporan bug", text: "Tombol tidak merespons" },
+      fix: { title: "Pembaruan terpasang", text: "Bug diperbaiki, aplikasi berjalan" },
+    },
     steps: [
-      { title: "Perancangan", text: "Merancang alur dan tampilan aplikasi (UI/UX) sebelum kode ditulis." },
+      {
+        title: "Perancangan",
+        text: "Merancang alur dan tampilan aplikasi (UI/UX) sebelum kode ditulis.",
+        details: [
+          { title: "Roadmap teknis", text: "Kebutuhan bisnis menjadi rencana kerja" },
+          { title: "Alur UI/UX", text: "Susunan layar dan hubungannya" },
+          { title: "Prototipe MVP", text: "Komponen modular, siap dikembangkan" },
+        ],
+      },
       {
         title: "Pembangunan",
         text: "Membangun aplikasi mobile dengan Flutter dan web dengan Next.js atau Laravel, lengkap dengan API dan Firebase.",
+        details: [
+          { title: "Aplikasi mobile", text: "Flutter untuk Android dan iOS" },
+          { title: "Aplikasi web", text: "Next.js dan Laravel" },
+          { title: "Backend", text: "REST API, login aman, dan Firebase" },
+        ],
       },
-      { title: "Perilisan", text: "Merilis aplikasi ke Play Store dan App Store, dan menyiapkan alur CI/CD." },
-      { title: "Pemeliharaan", text: "Merawat dan memperbaiki aplikasi setelah rilis." },
+      {
+        title: "Perilisan",
+        text: "Merilis aplikasi ke Play Store dan App Store, dan menyiapkan alur CI/CD.",
+        details: [
+          { title: "Toko aplikasi", text: "Play Store dan App Store" },
+          { title: "CI/CD", text: "Alur build dan rilis" },
+          { title: "Deployment web", text: "Website dan aplikasi web online" },
+        ],
+      },
+      {
+        title: "Pemeliharaan",
+        text: "Merawat dan memperbaiki aplikasi setelah rilis.",
+        details: [
+          { title: "Performa", text: "Waktu muat dan responsivitas" },
+          { title: "Memori dan baterai", text: "Lebih ringan di perangkat" },
+          { title: "Pembaruan aplikasi", text: "Perbaikan dirilis ke toko aplikasi" },
+        ],
+      },
     ],
   },
   background: { experience: "Pengalaman", education: "Pendidikan" },
