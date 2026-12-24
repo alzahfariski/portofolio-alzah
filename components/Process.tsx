@@ -33,53 +33,81 @@ const ICONS = [
 ];
 
 // On phones a list of cards. From tablets up each step fills most of the screen height, beside the phone
-// that follows along (see PhoneStage and ProcessScreens).
+// that follows along (see PhoneStage and ProcessScreens). On desktops the phone stands in the middle: each step is
+// pinned beside it for a while, and its parts come out from behind the phone as the page scrolls ("emerge").
+// The pinned box is as tall as the phone, and each track overlaps the next by that height, so that one step
+// is released exactly when the next is pinned.
+const PINNED = "lg:sticky lg:top-(--phone-top) lg:flex lg:h-(--phone-h) lg:items-center";
+const SIDE = "lg:w-[calc((100%-var(--phone-w))/2-var(--phone-gap))] lg:shrink-0";
+
 export default function Process({ lang }: { lang: Lang }) {
   const t = TEXT[lang].process;
 
   return (
-    <section aria-labelledby="process-title" className="pb-24 md:pb-[calc(18vh+9rem)]">
-      <h2 id="process-title" data-process-title className="text-center text-3xl md:text-left md:text-[2.75rem]">
-        {t.title}
-      </h2>
+    // On desktops the menu link stops where the phone has reached the middle and the title is still out.
+    <section
+      id="process"
+      aria-labelledby="process-title"
+      className="pb-24 md:pb-[calc(18vh+9rem)] lg:scroll-mt-[calc(var(--phone-top)-20vh-7.5rem)] lg:pb-0"
+    >
+      <div data-process-intro className="lg:-mb-(--phone-h) lg:h-[calc(var(--phone-h)+70vh)]">
+        <div data-pinned className={`${PINNED} lg:justify-end`}>
+          <h2
+            id="process-title"
+            data-process-title
+            data-emerge
+            className={`emerge emerge-right text-center text-3xl md:text-left md:text-[2.75rem] lg:text-[clamp(2.25rem,3.4vw,3rem)] ${SIDE}`}
+          >
+            {t.title}
+          </h2>
+        </div>
+      </div>
       <ol className="mt-10 space-y-3 md:mt-0 md:space-y-0">
         {t.steps.map((step, index) => (
           <li
             key={step.title}
             data-process-step
-            className="rounded-3xl bg-[#f2f2f7] p-6 md:flex md:min-h-[72vh] md:flex-col md:justify-center md:rounded-none md:bg-transparent md:px-0 md:py-12"
+            className="rounded-3xl bg-[#f2f2f7] p-6 md:flex md:min-h-[72vh] md:flex-col md:justify-center md:rounded-none md:bg-transparent md:px-0 md:py-12 lg:block lg:h-[calc(var(--phone-h)+130vh)] lg:min-h-0 lg:py-0 lg:not-last:-mb-(--phone-h)"
           >
-            <h3
-              className={`text-2xl transition-colors duration-500 md:text-[clamp(2.25rem,4.4vw,3.75rem)] md:tracking-[-0.035em] md:text-[#8a8a8e] ${ACTIVE[index]}`}
-            >
-              {step.title}
-            </h3>
-            <p className="mt-3 text-muted md:mt-4 md:max-w-[32rem] md:text-xl md:leading-relaxed">{step.text}</p>
-            {/* Like a list in the iPhone settings. */}
-            <ul className="mt-5 md:mt-8 md:rounded-[1.75rem] md:bg-[#f2f2f7] md:px-5">
-              {step.details.map((detail, row) => (
-                <li key={detail.title} className="group/row flex items-center gap-4">
-                  <span className="flex tile size-10 shrink-0 items-center justify-center text-white">
-                    <svg
-                      viewBox="0 0 24 24"
-                      aria-hidden
-                      className="size-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d={ICONS[index][row]} />
-                    </svg>
-                  </span>
-                  <div className="grow border-t border-black/10 py-3.5 leading-snug group-first/row:border-t-0 md:py-4">
-                    <p className="font-medium">{detail.title}</p>
-                    <p className="mt-0.5 text-[0.9375rem] text-muted">{detail.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div data-pinned className={`${PINNED} lg:justify-between`}>
+              <div data-emerge className={`emerge emerge-left ${SIDE}`}>
+                <h3
+                  className={`text-2xl transition-colors duration-500 md:text-[clamp(2.25rem,4.4vw,3.75rem)] md:tracking-[-0.035em] md:text-[#8a8a8e] lg:text-[clamp(2rem,3.4vw,3.25rem)] lg:text-ink ${ACTIVE[index]}`}
+                >
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-muted md:mt-4 md:max-w-[32rem] md:text-xl md:leading-relaxed lg:text-lg">{step.text}</p>
+              </div>
+              {/* Like a list in the iPhone settings; on desktops separate cards, which come out one by one. */}
+              <ul className={`mt-5 md:mt-8 md:rounded-[1.75rem] md:bg-[#f2f2f7] md:px-5 lg:mt-0 lg:space-y-3 lg:bg-transparent lg:px-0 ${SIDE}`}>
+                {step.details.map((detail, row) => (
+                  <li
+                    key={detail.title}
+                    data-emerge
+                    className="emerge emerge-right group/row flex items-center gap-4 lg:rounded-3xl lg:bg-[#f2f2f7] lg:px-4"
+                  >
+                    <span className="flex tile size-10 shrink-0 items-center justify-center text-white">
+                      <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden
+                        className="size-5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d={ICONS[index][row]} />
+                      </svg>
+                    </span>
+                    <div className="grow border-t border-black/10 py-3.5 leading-snug group-first/row:border-t-0 md:py-4 lg:border-t-0">
+                      <p className="font-medium">{detail.title}</p>
+                      <p className="mt-0.5 text-[0.9375rem] text-muted">{detail.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
       </ol>

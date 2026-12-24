@@ -32,8 +32,16 @@ export function alternates(lang: Lang, path: string) {
 }
 
 const en = {
-  nav: { label: "Main", language: "Language", projects: "Projects", experience: "Experience", contact: "Contact" },
-  hero: { cv: "View CV (PDF)", greeting: "Hello, I'm Alzah", contact: "Contact Alzah" },
+  nav: { label: "Main", language: "Language", process: "Process", projects: "Projects", experience: "Experience", contact: "Contact" },
+  hero: {
+    cv: "View CV (PDF)",
+    status: "Open to projects",
+    contact: "Contact Alzah",
+    notifications: "Messages from Alzah",
+    now: "now",
+    messages: ["Hi, I'm Alzah, a software dev. How can I help you?", "Have an app or web idea? Just tell me about it."],
+    calendar: { app: "Calendar", title: "Talk about your project", text: "Pick a time that suits you.", subject: "Time to talk about a project" },
+  },
   featured: { title: "Selected projects", all: (count: number) => `All ${count} projects`, view: "View project" },
   process: {
     title: "One person, from design to maintenance",
@@ -127,8 +135,16 @@ const en = {
 };
 
 const id: typeof en = {
-  nav: { label: "Utama", language: "Bahasa", projects: "Proyek", experience: "Pengalaman", contact: "Kontak" },
-  hero: { cv: "Lihat CV (PDF)", greeting: "Halo, saya Alzah", contact: "Hubungi Alzah" },
+  nav: { label: "Utama", language: "Bahasa", process: "Proses", projects: "Proyek", experience: "Pengalaman", contact: "Kontak" },
+  hero: {
+    cv: "Lihat CV (PDF)",
+    status: "Terbuka untuk proyek",
+    contact: "Hubungi Alzah",
+    notifications: "Pesan dari Alzah",
+    now: "sekarang",
+    messages: ["Halo, saya Alzah, software dev. Ada yang bisa dibantu?", "Punya ide aplikasi atau web? Ceritakan saja dulu."],
+    calendar: { app: "Kalender", title: "Ngobrol soal proyek", text: "Pilih waktu yang cocok.", subject: "Jadwal ngobrol proyek" },
+  },
   featured: { title: "Proyek pilihan", all: (count) => `Semua ${count} proyek`, view: "Lihat proyek" },
   process: {
     title: "Satu orang, dari rancangan sampai pemeliharaan",

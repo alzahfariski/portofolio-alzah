@@ -197,6 +197,34 @@
   --tile-to: #1f9d45;
 }
 
+/* The size and place of the phone, shared by the phone and the process steps pinned beside it. */
+@utility phone-stage {
+  --phone-w: clamp(17.5rem, calc((100dvh - 7rem) * 9 / 19), 18.5rem);
+  --phone-h: calc(var(--phone-w) * 19 / 9);
+  --phone-top: max(5.5rem, calc(50dvh - 17.5rem));
+  --phone-gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* Desktops only: comes out from behind the phone as --out goes from 0 to 1 (set by PhoneStage). */
+@utility emerge {
+  @media (width >= 64rem) {
+    opacity: var(--out, 1);
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: calc((1 - var(--out, 1)) * var(--behind)) 0;
+      scale: calc(0.6 + 0.4 * var(--out, 1));
+    }
+  }
+}
+
+@utility emerge-left {
+  --behind: calc(50% + var(--phone-gap) + var(--phone-w) / 2);
+}
+
+@utility emerge-right {
+  --behind: calc(-50% - var(--phone-gap) - var(--phone-w) / 2);
+}
+
 /* Glass surfaces inside the phone's apps. */
 @utility panel {
   background: linear-gradient(160deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.06) 65%);

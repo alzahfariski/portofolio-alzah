@@ -5,7 +5,11 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { localPath, switchPath, TEXT, type Lang } from "@/lib/i18n";
 
-const SECTIONS = ["experience", "projects", "contact"];
+// Size of a label, shared with the header intro. Four labels only just fit on small phones and small tablets.
+export const NAV_LABEL =
+  "px-1.5 text-sm whitespace-nowrap min-[360px]:px-2.5 min-[380px]:text-[0.9375rem] sm:px-2 md:px-3.5 lg:px-5";
+
+const SECTIONS = ["process", "experience", "projects", "contact"];
 
 // The home page section being read: the last one whose top has passed 40% of the screen.
 function useSection(enabled: boolean): string | null {
@@ -48,6 +52,7 @@ export default function NavIsland({ lang }: { lang: Lang }) {
   const path = switchPath(usePathname(), "en");
   const section = useSection(path === "/");
   const links = [
+    { label: t.process, href: "/#process", active: section === "process" },
     { label: t.experience, href: "/#experience", active: section === "experience" },
     { label: t.projects, href: "/project", active: section === "projects" || /^\/project(?:\/|$)/.test(path) },
     { label: t.contact, href: "/#contact", active: section === "contact" },
@@ -112,7 +117,7 @@ export default function NavIsland({ lang }: { lang: Lang }) {
               aria-current={link.active ? "true" : undefined}
               onPointerEnter={(event) => moveTo(event.currentTarget)}
               onFocus={(event) => moveTo(event.currentTarget)}
-              className="inline-flex min-h-11 items-center rounded-full px-3.5 min-[360px]:px-5 whitespace-nowrap text-ink transition-colors duration-200 data-lit:text-white focus-visible:-outline-offset-3"
+              className={`inline-flex min-h-11 items-center rounded-full text-ink transition-colors duration-200 data-lit:text-white focus-visible:-outline-offset-3 ${NAV_LABEL}`}
             >
               {link.label}
             </Link>

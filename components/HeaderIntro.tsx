@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { NAV_LABEL } from "@/components/NavIsland";
 import { SITE } from "@/config/site";
 import { TEXT, type Lang } from "@/lib/i18n";
 
@@ -48,8 +49,8 @@ export default function HeaderIntro({ lang }: { lang: Lang }) {
             <span
               className={`${DROP} inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] mx-auto flex h-13 w-fit items-center p-1 text-[0.9375rem] font-medium [--from:0_calc(100%+1.75rem-100cqh)] sm:top-3.5 sm:bottom-auto [--mid:0.45_1.2] sm:[--from:0_0] sm:[--mid:0.8_0.95]`}
             >
-              {[t.experience, t.projects, t.contact].map((label) => (
-                <span key={label} className="invisible px-3.5 whitespace-nowrap min-[360px]:px-5">
+              {[t.process, t.experience, t.projects, t.contact].map((label) => (
+                <span key={label} className={`invisible ${NAV_LABEL}`}>
                   {label}
                 </span>
               ))}
