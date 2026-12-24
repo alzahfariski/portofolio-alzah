@@ -33,6 +33,7 @@ const SPELLING: [RegExp, string][] = [
   [/\\n/g, "\n"], // "\n" stored as literal text
   [/\bIos\b/g, "iOS"],
   [/\bFIrebase\b/g, "Firebase"],
+  [/\bNextJS\b/gi, "Next.js"],
   [/\bAttandance\b/g, "Attendance"],
 ];
 

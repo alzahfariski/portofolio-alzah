@@ -6,7 +6,10 @@ export interface Stamp {
 
 export interface WorkExperience {
   role: string;
-  description: string;
+  description?: string;
+  // Optional: short points shown instead of the description, and technology labels.
+  highlights?: string[];
+  technologies?: string[];
   periodStart: Stamp;
   periodEnd: Stamp | null;
 }
@@ -20,11 +23,21 @@ export interface CompanyExperience {
   work: WorkExperience[];
 }
 
+export interface Award {
+  title: string;
+  organizer?: string;
+  year?: number | string;
+}
+
 export interface Education {
   institution: string;
   period?: string;
   degree: string;
+  description?: string;
   activities?: string[];
+  // Optional; read from the other texts while missing (see lib/resume.ts).
+  type?: "formal" | "course";
+  awards?: Award[];
 }
 
 // Only id, title, and imageUrl are always present in Firestore.

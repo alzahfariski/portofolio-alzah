@@ -38,3 +38,15 @@ export const IMAGE_OVERRIDES: Record<string, string> = {
   elator: "/images/projects/elator.webp",
   selim: "/images/projects/selim.webp",
 };
+
+// Logos of employers and schools, by their name in Firestore. Kept in the project because the "imageUrl" links there
+// (Google Drive previews, LinkedIn) expire. Names without an entry show no logo.
+export const LOGOS: Record<string, string> = {
+  "PT Cllarion Ajimat Teknologi": "/images/logos/cllarion.png",
+  Diskominfotik: "/images/logos/diskominfotik.png",
+  "Polda Bengkulu": "/images/logos/polda-bengkulu.png",
+  "Bengkulu University": "/images/logos/universitas-bengkulu.png",
+  "harisenin.com": "/images/logos/harisenin.png",
+  BuildWithAngga: "/images/logos/buildwithangga.png",
+  "jagoflutter.com": "/images/logos/jagoflutter.png",
+};

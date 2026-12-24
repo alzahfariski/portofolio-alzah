@@ -100,7 +100,15 @@ const en = {
       },
     ],
   },
-  background: { experience: "Experience", education: "Education" },
+  background: {
+    experience: "Experience",
+    education: "Education",
+    awards: "Awards",
+    courses: "Courses",
+    national: "National event",
+    current: "Current role",
+    types: { Remote: "Remote", Hybrid: "Hybrid", Office: "On-site" },
+  },
   contact: {
     title: "Have a project to discuss?",
     text: "A short message is enough. I reply by email or WhatsApp.",
@@ -202,7 +210,15 @@ const id: typeof en = {
       },
     ],
   },
-  background: { experience: "Pengalaman", education: "Pendidikan" },
+  background: {
+    experience: "Pengalaman",
+    education: "Pendidikan",
+    awards: "Penghargaan",
+    courses: "Kursus",
+    national: "Tingkat nasional",
+    current: "Peran saat ini",
+    types: { Remote: "Remote", Hybrid: "Hybrid", Office: "Di kantor" },
+  },
   contact: {
     title: "Punya proyek untuk dibahas?",
     text: "Tulis singkat saja. Saya jawab lewat email atau WhatsApp.",
