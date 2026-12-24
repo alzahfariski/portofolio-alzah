@@ -39,6 +39,7 @@ const en = {
     title: "One person, from design to maintenance",
     apps: ["Design", "Code", "Release", "App"],
     screens: {
+      process: "Process",
       flow: "Flow",
       interface: "Interface",
       connected: "Connected",
@@ -133,6 +134,7 @@ const id: typeof en = {
     title: "Satu orang, dari rancangan sampai pemeliharaan",
     apps: ["Desain", "Kode", "Rilis", "Aplikasi"],
     screens: {
+      process: "Proses",
       flow: "Alur",
       interface: "Tampilan",
       connected: "Terhubung",

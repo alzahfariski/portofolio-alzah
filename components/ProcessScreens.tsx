@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import CalendarWidget from "@/components/CalendarWidget";
+import { APP_ICONS, ArtDefs, Check, DOCK_ICONS, Ring, TASK_ICONS } from "@/components/PhoneArt";
 import StatusBar from "@/components/StatusBar";
 import { TEXT, type Lang } from "@/lib/i18n";
 import wallpaper from "@/public/img/wallpaper.jpg";
@@ -29,15 +31,6 @@ const APPS = [
   },
 ];
 
-function Ring({ className, track = "#3a3a3c", value = "#34c759" }: { className: string; track?: string; value?: string }) {
-  return (
-    <svg viewBox="0 0 80 80" className={`-rotate-90 ${className}`} fill="none" strokeWidth="10" strokeLinecap="round">
-      <circle cx="40" cy="40" r="33" stroke={track} />
-      <circle cx="40" cy="40" r="33" stroke={value} pathLength="100" strokeDasharray="67 100" />
-    </svg>
-  );
-}
-
 function Glyph({ children, className = "size-6" }: { children: ReactNode; className?: string }) {
   return (
     <svg
@@ -54,48 +47,12 @@ function Glyph({ children, className = "size-6" }: { children: ReactNode; classN
   );
 }
 
-function Check({ className = "size-6" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`}>
-      <circle cx="12" cy="12" r="12" fill="#34c759" />
-      <path d="m7 12.5 3.5 3.5L17 9" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-const ICONS = [
-  {
-    className: "bg-white text-ink",
-    glyph: (
-      <Glyph>
-        <path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20ZM14.500 6l3.500 3.500" />
-      </Glyph>
-    ),
-  },
-  {
-    className: "bg-[#161618] text-[#5ddb7c]",
-    glyph: (
-      <Glyph>
-        <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14" />
-      </Glyph>
-    ),
-  },
-  {
-    className: "bg-[#34c759] text-white",
-    glyph: (
-      <Glyph>
-        <path d="M12 15V4M7.500 8 12 3.500 16.500 8M4.500 14v3.500a2.500 2.500 0 0 0 2.500 2.500h10a2.500 2.500 0 0 0 2.500-2.500V14" />
-      </Glyph>
-    ),
-  },
-  { className: "bg-ink", glyph: <Ring className="size-7" /> },
-];
-
-const DOCK = [
-  "M5 4h3.500l1.500 4.500-2 1.500a11 11 0 0 0 5 5l1.500-2 4.500 1.500V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z",
-  "M5.500 5h13A2.500 2.500 0 0 1 21 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 16.500v-9A2.500 2.500 0 0 1 5.500 5ZM3.500 7.500 12 13l8.500-5.500",
-  "M12 4c5 0 9 3.200 9 7.300s-4 7.300-9 7.300c-1 0-2-.1-2.900-.4L5 20l.9-3.300C4.100 15.400 3 13.500 3 11.300 3 7.200 7 4 12 4Z",
-  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.800 5.200-2.300 5.300-5.300 2.300 2.300-5.300 5.300-2.300Z",
+// How many steps are done, on the home screen widget: "1" to "4", or none yet.
+const COUNT = [
+  "md:group-data-[step=0]/stage:opacity-100",
+  "md:group-data-[step=1]/stage:opacity-100",
+  "md:group-data-[step=2]/stage:opacity-100",
+  "md:group-data-[step=3]/stage:opacity-100",
 ];
 
 function HomeScreen({ lang }: { lang: Lang }) {
@@ -103,34 +60,44 @@ function HomeScreen({ lang }: { lang: Lang }) {
 
   return (
     <div className="absolute inset-0 overflow-hidden text-white">
-      <Image src={wallpaper} alt="" fill sizes="280px" className="scale-125 object-cover blur-xl brightness-75" />
+      <Image src={wallpaper} alt="" fill sizes="280px" className="scale-150 object-cover blur-2xl brightness-[0.6]" />
       <StatusBar lang={lang} />
-      <div className="absolute inset-x-5 top-14 flex h-31 flex-col justify-between rounded-3xl bg-white/15 p-4">
-        <p className="text-[0.9375rem] leading-snug font-semibold text-balance">{t.title}</p>
-        <div className="flex gap-1.5">
-          {APPS.map((app, index) => (
-            <span key={index} className={`h-1.5 grow rounded-full bg-white/25 transition-colors duration-500 ${app.done}`} />
-          ))}
+      <div className="absolute inset-x-4 top-13 grid grid-cols-2 gap-3">
+        <CalendarWidget lang={lang} />
+        <div className="panel flex h-29 flex-col rounded-3xl p-3.5">
+          <p className="text-xs font-semibold text-white/65">{t.screens.process}</p>
+          <p className="relative mt-0.5 h-11 text-[2.75rem] leading-none font-medium tracking-tight tabular-nums">
+            <span className="transition-opacity duration-300 md:group-data-step/stage:opacity-0">0</span>
+            {COUNT.map((visible, index) => (
+              <span key={index} className={`absolute top-0 left-0 opacity-0 transition-opacity duration-300 ${visible}`}>
+                {index + 1}
+              </span>
+            ))}
+            <span className="absolute bottom-1 left-8 text-base tracking-normal text-white/50">/ 4</span>
+          </p>
+          <div className="mt-auto flex gap-1">
+            {APPS.map((app, index) => (
+              <span key={index} className={`h-1.5 grow rounded-full bg-white/20 transition-colors duration-500 ${app.done}`} />
+            ))}
+          </div>
         </div>
       </div>
       <div className="absolute inset-x-5 top-51 flex justify-between">
-        {ICONS.map((icon, index) => (
+        {APP_ICONS.map((icon, index) => (
           <div key={index} className="flex w-12 flex-col items-center gap-1.5">
             <span
-              className={`flex size-12 items-center justify-center rounded-[0.85rem] ring-1 ring-white/15 transition-[scale,filter] duration-200 ${icon.className} ${APPS[index].press}`}
+              className={`tile flex size-12 items-center justify-center transition-[scale,filter] duration-200 ${icon.tile} ${APPS[index].press}`}
             >
-              {icon.glyph}
+              {icon.art}
             </span>
             <span className="text-[0.6875rem] leading-none font-medium whitespace-nowrap">{t.apps[index]}</span>
           </div>
         ))}
       </div>
-      <div className="absolute inset-x-3 bottom-6 flex justify-between rounded-[1.75rem] bg-white/20 p-3">
-        {DOCK.map((path) => (
-          <span key={path} className="flex size-11 items-center justify-center rounded-[0.85rem] bg-white text-ink">
-            <Glyph>
-              <path d={path} />
-            </Glyph>
+      <div className="panel absolute inset-x-2.5 bottom-5 flex justify-between rounded-[2.1rem] p-3">
+        {DOCK_ICONS.map((icon, index) => (
+          <span key={index} className={`tile flex size-12 items-center justify-center ${icon.tile}`}>
+            {icon.art}
           </span>
         ))}
       </div>
@@ -139,7 +106,6 @@ function HomeScreen({ lang }: { lang: Lang }) {
 }
 
 // Every app shares the look of the lock screen: dark at the top, lit from below, with glass surfaces.
-const GLASS = "bg-white/10 ring-1 ring-inset ring-white/10";
 const DOCKED = "absolute inset-x-3 bottom-6 rounded-[1.75rem]";
 
 function AppWindow({
@@ -157,12 +123,12 @@ function AppWindow({
 }) {
   return (
     <div
-      className={`invisible absolute inset-0 scale-[0.17] overflow-hidden rounded-[2.75rem] bg-[#141414] bg-[radial-gradient(130%_55%_at_50%_108%,#8a8a8a,#3a3a3a_45%,transparent)] px-4 pt-13 text-white opacity-0 [transition:scale_450ms_cubic-bezier(0.3,0,0.1,1),opacity_150ms_250ms,visibility_450ms] ${APPS[step].open}`}
+      className={`invisible absolute inset-0 scale-[0.17] overflow-hidden rounded-[2.75rem] bg-[#0b0b0c] bg-[radial-gradient(120%_50%_at_50%_106%,#8f8f94,#3c3c3f_42%,transparent),radial-gradient(90%_30%_at_50%_-6%,#2c2c2f,transparent)] px-4 pt-13 text-white opacity-0 [transition:scale_450ms_cubic-bezier(0.3,0,0.1,1),opacity_150ms_250ms,visibility_450ms] ${APPS[step].open}`}
     >
       <StatusBar lang={lang} />
       <div className="flex h-10 items-center justify-between pl-1">
-        <p className="text-2xl font-semibold tracking-tight">{title}</p>
-        <span className={`flex size-9 items-center justify-center rounded-full ${GLASS}`}>{action}</span>
+        <p className="text-[1.625rem] font-semibold tracking-tight">{title}</p>
+        <span className={`flex size-9 items-center justify-center rounded-full panel`}>{action}</span>
       </div>
       {children}
     </div>
@@ -174,18 +140,28 @@ function Label({ children }: { children: ReactNode }) {
 }
 
 // The main card of the example app: a component in the design app, and part of the finished one.
+const WEEK = ["h-5", "h-7", "h-4", "h-8", "h-6", "h-9", "h-6"];
+
 function ProgressCard({ lang }: { lang: Lang }) {
   const t = TEXT[lang].process.screens;
 
   return (
-    <div className={`flex h-24 items-center gap-4 rounded-3xl px-4 ${GLASS}`}>
-      <span className="relative flex size-16 shrink-0 items-center justify-center text-sm font-semibold tabular-nums">
-        <Ring className="absolute inset-0" track="rgb(255 255 255 / 0.15)" />
+    <div className="panel flex h-25 items-center gap-3.5 rounded-3xl px-4">
+      <span className="relative flex size-17 shrink-0 items-center justify-center text-[0.9375rem] font-semibold tracking-tight tabular-nums">
+        <Ring className="absolute inset-0" />
         67%
       </span>
-      <div>
-        <p className="font-semibold">{t.today}</p>
-        <p className="text-[0.8125rem] text-white/60">{t.progress}</p>
+      <div className="grow">
+        <p className="text-[0.9375rem] leading-tight font-semibold">{t.today}</p>
+        <p className="text-xs text-white/65">{t.progress}</p>
+        <div className="mt-2 flex h-9 items-end gap-1.5">
+          {WEEK.map((height, day) => (
+            <span
+              key={day}
+              className={`w-2 rounded-full ${height} ${day === 6 ? "bg-linear-to-t from-[#22b14c] to-[#8df5a6]" : "bg-linear-to-t from-white/10 to-white/35"}`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -209,7 +185,7 @@ function DesignApp({ lang }: { lang: Lang }) {
     >
       <div className="mt-4">
         <Label>{t.screens.flow}</Label>
-        <div className={`flex items-center rounded-3xl p-3.5 ${GLASS}`}>
+        <div className={`flex items-center rounded-3xl p-3.5 panel`}>
           {[0, 1, 2].map((frame) => (
             <div key={frame} className="contents">
               {frame > 0 && (
@@ -226,11 +202,11 @@ function DesignApp({ lang }: { lang: Lang }) {
                 </svg>
               )}
               <div
-                className={`flex h-26 w-14 shrink-0 flex-col gap-1.5 rounded-xl bg-[#141414] p-2 ${frame === 1 ? "ring-2 ring-[#34c759]" : "ring-1 ring-white/20"}`}
+                className={`flex h-26 w-14 shrink-0 flex-col gap-1.5 rounded-xl bg-linear-to-b from-[#2a2a2c] to-[#0c0c0d] p-2 ${frame === 1 ? "shadow-[0_0_14px_rgb(52_199_89/0.35)] ring-2 ring-[#34c759]" : "ring-1 ring-white/20"}`}
               >
                 {frame === 0 && (
                   <>
-                    <span className="mx-auto mt-2 size-5 rounded-full bg-white/40" />
+                    <span className="mx-auto mt-2 size-5 rounded-full bg-linear-to-b from-white to-white/30" />
                     <span className={`mt-1.5 h-1.5 ${bar}`} />
                     <span className={`h-1.5 ${bar}`} />
                     <span className="mt-auto h-3 rounded-full bg-white" />
@@ -240,7 +216,7 @@ function DesignApp({ lang }: { lang: Lang }) {
                   <>
                     <span className={`h-1.5 w-3/4 ${bar}`} />
                     <span className="flex h-7 items-center rounded-md bg-white/15 px-1">
-                      <Ring className="size-5" track="rgb(255 255 255 / 0.2)" />
+                      <Ring className="size-5" />
                     </span>
                     <span className="h-3 rounded bg-white/15" />
                     <span className="h-3 rounded bg-white/15" />
@@ -249,10 +225,10 @@ function DesignApp({ lang }: { lang: Lang }) {
                 )}
                 {frame === 2 && (
                   <>
-                    <span className="h-9 rounded-md bg-white/30" />
+                    <span className="h-9 rounded-md bg-linear-to-br from-white/60 to-white/10" />
                     <span className={`h-1.5 ${bar}`} />
                     <span className={`h-1.5 w-2/3 ${bar}`} />
-                    <span className="mt-auto h-3 rounded-full bg-[#34c759]" />
+                    <span className="mt-auto h-3 rounded-full bg-linear-to-r from-[#8df5a6] to-[#22b14c]" />
                   </>
                 )}
               </div>
@@ -269,9 +245,14 @@ function DesignApp({ lang }: { lang: Lang }) {
           <ProgressCard lang={lang} />
         </div>
       </div>
-      <div className={`flex h-17 items-center gap-2.5 bg-white/20 px-4 ${DOCKED}`}>
-        {["bg-white", "bg-[#8e8e93]", "bg-ink", "bg-[#34c759] ring-2 ring-white ring-offset-2 ring-offset-[#6a6a6a]"].map((color) => (
-          <span key={color} className={`size-7 rounded-full ${color}`} />
+      <div className={`panel flex h-17 items-center gap-2.5 px-4 ${DOCKED}`}>
+        {[
+          "from-white to-[#d1d1d6]",
+          "from-[#aeaeb2] to-[#6c6c70]",
+          "from-[#48484a] to-[#0c0c0d]",
+          "from-[#8df5a6] to-[#22b14c] outline-2 outline-offset-2 outline-white",
+        ].map((color) => (
+          <span key={color} className={`size-7 rounded-full bg-linear-to-b inset-ring inset-ring-white/25 ${color}`} />
         ))}
         <span className="ml-auto text-2xl font-semibold">Aa</span>
       </div>
@@ -283,6 +264,7 @@ function DesignApp({ lang }: { lang: Lang }) {
 const CODE = [
   {
     tab: "Flutter",
+    file: "home_page.dart",
     lines: [
       "_class_ HomePage",
       "    _extends_ StatelessWidget {",
@@ -303,6 +285,7 @@ const CODE = [
   },
   {
     tab: "Next.js",
+    file: "page.tsx",
     lines: [
       "_export default async_",
       "_function_ *Page*() {",
@@ -322,6 +305,7 @@ const CODE = [
   },
   {
     tab: "Laravel",
+    file: "TaskController.php",
     lines: [
       "_class_ TaskController",
       "    _extends_ Controller",
@@ -364,30 +348,39 @@ function CodeApp({ lang }: { lang: Lang }) {
         </svg>
       }
     >
-      <div className={`mt-4 flex rounded-full p-1 text-xs font-medium ${GLASS}`}>
+      <div className={`mt-4 flex rounded-full p-1 text-xs font-medium panel`}>
         {CODE.map(({ tab }, index) => (
           <span key={tab} className="relative flex h-7 grow basis-0 items-center justify-center">
-            <span className={`absolute inset-0 rounded-full bg-white/25 ${TAB[index]} ${TAB_CYCLE}`} />
+            <span className={`absolute inset-0 rounded-full bg-linear-to-b from-white/35 to-white/20 shadow-sm ${TAB[index]} ${TAB_CYCLE}`} />
             <span className="relative">{tab}</span>
           </span>
         ))}
       </div>
-      <div className="relative mt-3 h-76 overflow-hidden rounded-3xl bg-black/45 ring-1 ring-white/10 ring-inset">
-        {CODE.map(({ tab, lines }, index) => (
-          <pre
-            key={tab}
-            className={`absolute inset-x-4 top-4 font-mono text-[0.6875rem] leading-[1.65] ${TAB[index]} ${TAB_CYCLE}`}
-          >
-            {lines.map((line, row) => (
-              <div key={row}>{line ? highlight(line) : " "}</div>
-            ))}
-          </pre>
+      <div className="relative mt-3 h-78 overflow-hidden rounded-3xl bg-linear-to-b from-black/70 to-black/40 inset-ring inset-ring-white/12">
+        {CODE.map(({ tab, file, lines }, index) => (
+          <div key={tab} className={`absolute inset-0 ${TAB[index]} ${TAB_CYCLE}`}>
+            <p className="flex h-9 items-center gap-2 border-b border-white/10 px-4 text-[0.6875rem] font-medium text-white/65">
+              <span className="size-1.5 rounded-full bg-[#4fdc75]" />
+              {file}
+            </p>
+            <pre className="pt-2 font-mono text-[0.65625rem] leading-[1.65]">
+              {lines.map((line, row) => (
+                <div key={row} className={`flex ${row === 3 ? "bg-white/8" : ""}`}>
+                  <span className="w-8 shrink-0 pr-2.5 text-right text-white/30">{row + 1}</span>
+                  <span>
+                    {highlight(line)}
+                    {row === 3 && <span className="ml-px inline-block h-3 w-[1.5px] animate-pulse bg-[#4fdc75] align-middle" />}
+                  </span>
+                </div>
+              ))}
+            </pre>
+          </div>
         ))}
       </div>
-      <div className={`divide-y divide-white/15 bg-white/20 px-4 text-[0.8125rem] ${DOCKED}`}>
+      <div className={`panel divide-y divide-white/12 px-4 text-[0.8125rem] ${DOCKED}`}>
         {["API", "Firebase"].map((service) => (
           <p key={service} className="flex h-10 items-center gap-2.5 font-medium">
-            <span className="size-2 rounded-full bg-[#34c759]" />
+            <span className="size-2 rounded-full bg-[#4fdc75] shadow-[0_0_8px_#34c759]" />
             {service}
             <span className="ml-auto text-xs font-normal text-white/80">{t.screens.connected}</span>
           </p>
@@ -409,7 +402,7 @@ function ReleaseList({ title, items, first }: { title: string; items: string[]; 
   return (
     <div>
       <Label>{title}</Label>
-      <ul className={`divide-y divide-white/10 rounded-3xl px-4 text-[0.875rem] font-medium ${GLASS}`}>
+      <ul className={`divide-y divide-white/10 rounded-3xl px-4 text-[0.875rem] font-medium panel`}>
         {items.map((label, index) => (
           <li key={label} className="flex h-11 items-center justify-between">
             {label}
@@ -443,13 +436,17 @@ function ReleaseApp({ lang }: { lang: Lang }) {
         </Glyph>
       }
     >
-      <div className={`mt-4 flex items-center gap-3.5 rounded-3xl p-3.5 ${GLASS}`}>
-        <span className="flex size-14 items-center justify-center rounded-2xl bg-black ring-1 ring-white/15">
-          <Ring className="size-8" />
+      <div className={`mt-4 flex items-center gap-3.5 rounded-3xl p-3.5 panel`}>
+        <span className={`tile flex size-15 shrink-0 items-center justify-center ${APP_ICONS[3].tile}`}>
+          <Ring className="size-10" width={13} />
         </span>
-        <div>
+        <div className="grow">
           <p className="font-semibold">{t.screens.version}</p>
-          <p className="text-[0.8125rem] text-white/60">Android, iOS</p>
+          <p className="text-[0.8125rem] text-white/65">Android, iOS</p>
+          {/* Fills while the steps below tick off. */}
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15">
+            <div className="h-full w-full origin-left scale-x-0 rounded-full bg-linear-to-r from-[#8df5a6] to-[#22b14c] transition-[scale] duration-2000 ease-in-out md:group-data-[screen=2]/stage:scale-x-100 md:group-data-[screen=2]/stage:delay-300" />
+          </div>
         </div>
       </div>
       <div className="mt-5 space-y-4">
@@ -458,7 +455,7 @@ function ReleaseApp({ lang }: { lang: Lang }) {
       </div>
       {/* Lights up after the last tick. */}
       <div
-        className={`flex h-13 items-center justify-center bg-white/20 text-[0.9375rem] font-semibold text-white/60 transition-colors duration-500 md:group-data-[screen=2]/stage:bg-white md:group-data-[screen=2]/stage:text-ink md:group-data-[screen=2]/stage:delay-2300 ${DOCKED}`}
+        className={`flex h-13 items-center justify-center bg-white/20 text-[0.9375rem] font-semibold text-white/60 shadow-[0_10px_24px_rgb(0_0_0/0.3)] transition-colors duration-500 md:group-data-[screen=2]/stage:bg-white md:group-data-[screen=2]/stage:text-ink md:group-data-[screen=2]/stage:delay-2300 ${DOCKED}`}
       >
         {t.screens.published}
       </div>
@@ -488,17 +485,20 @@ function FinishedApp({ lang }: { lang: Lang }) {
       <div className="mt-4">
         <ProgressCard lang={lang} />
       </div>
-      <ul className={`mt-3 divide-y divide-white/10 rounded-3xl px-4 text-[0.875rem] font-medium ${GLASS}`}>
+      <ul className={`mt-3 divide-y divide-white/10 rounded-3xl px-4 text-[0.875rem] font-medium panel`}>
         {t.screens.tasks.map((task, index) => (
-          <li key={task} className="flex h-12 items-center gap-3">
-            {index < 2 ? <Check className="size-5" /> : <span className="size-5 rounded-full border-2 border-white/30" />}
-            <span className={index < 2 ? "text-white/60" : undefined}>{task}</span>
+          <li key={task} className="flex h-13 items-center gap-3">
+            <span className={`tile flex size-8 shrink-0 items-center justify-center ${index === 2 ? "" : "tile-green"}`}>
+              {TASK_ICONS[index]}
+            </span>
+            <span className="grow">{task}</span>
+            {index < 2 ? <Check className="size-5.5" /> : <span className="size-5.5 rounded-full border-2 border-white/30" />}
           </li>
         ))}
       </ul>
       <div className="absolute inset-x-2.5 bottom-6 space-y-2">
         <div className={`${BANNER} md:group-data-[screen=3]/stage:delay-700`}>
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#ff3b30] text-sm font-bold text-white">!</span>
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-linear-to-b from-[#ff6961] to-[#e0281e] text-sm font-bold text-white">!</span>
           <div>
             <p className="font-semibold">{t.screens.bug.title}</p>
             <p>{t.screens.bug.text}</p>
@@ -521,6 +521,7 @@ function FinishedApp({ lang }: { lang: Lang }) {
 export default function ProcessScreens({ lang }: { lang: Lang }) {
   return (
     <div aria-hidden className="hidden md:block">
+      <ArtDefs />
       <HomeScreen lang={lang} />
       <DesignApp lang={lang} />
       <CodeApp lang={lang} />

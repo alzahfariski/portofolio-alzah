@@ -59,7 +59,7 @@ export default function Process({ lang }: { lang: Lang }) {
             <ul className="mt-5 md:mt-8 md:rounded-[1.75rem] md:bg-[#f2f2f7] md:px-5">
               {step.details.map((detail, row) => (
                 <li key={detail.title} className="group/row flex items-center gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                  <span className="flex tile size-10 shrink-0 items-center justify-center text-white">
                     <svg
                       viewBox="0 0 24 24"
                       aria-hidden
