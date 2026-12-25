@@ -1,14 +1,24 @@
 import type { NextConfig } from "next";
+import { IMAGE_HOSTS } from "./config/site";
 
 const nextConfig: NextConfig = {
   images: {
-    // Gambar proyek/ikon berasal dari URL di Firestore (host pihak ketiga).
-    remotePatterns: [
-      { protocol: "https", hostname: "lh3.googleusercontent.com" },
-      { protocol: "https", hostname: "media.licdn.com" },
-      { protocol: "https", hostname: "upload.wikimedia.org" },
-    ],
+    // Project images come from URLs in Firestore (third-party hosts); i.ytimg.com has the YouTube thumbnails.
+    remotePatterns: [...IMAGE_HOSTS, "i.ytimg.com"].map((hostname) => ({ protocol: "https" as const, hostname })),
     formats: ["image/avif", "image/webp"],
+  },
+  // English is served without a prefix, Indonesian under /id.
+  async redirects() {
+    return [
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/", destination: "/en" },
+      { source: "/:path((?!(?:id|en)(?:/|$)|_next/).*)", destination: "/en/:path" },
+    ];
   },
   async headers() {
     return [

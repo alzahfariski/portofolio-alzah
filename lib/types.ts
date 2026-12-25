@@ -1,72 +1,70 @@
-import { Timestamp } from "firebase/firestore";
-
-export type BentoGridSize =
-  | "col-span-1"
-  | "col-span-2"
-  | "row-span-1"
-  | "row-span-2";
-
-export interface UserProfile {
-  name: string;
-  title: string;
-  email: string;
-  whatsapp: string;
-  location: string;
-  bio: string;
-  skills: {
-    name: string;
-    imageUrl: string;
-  }[];
-  socials: {
-    imageUrl: string;
-    linkUrl: string;
-  }[];
+// A Firestore Timestamp after serialization.
+export interface Stamp {
+  seconds: number;
+  nanoseconds: number;
 }
 
 export interface WorkExperience {
   role: string;
-  description: string;
-  imageUrl: string[];
-  periodStart: Timestamp;
-  periodEnd: Timestamp | null;
+  description?: string;
+  // Optional: short points shown instead of the description, and technology labels.
+  highlights?: string[];
+  technologies?: string[];
+  periodStart: Stamp;
+  periodEnd: Stamp | null;
 }
 
 export interface CompanyExperience {
   company: string;
-  imageUrl: string;
   location: string;
   type: "Remote" | "Office" | "Hybrid";
-  periodStart: Timestamp;
-  periodEnd: Timestamp | null;
+  periodStart: Stamp;
+  periodEnd: Stamp | null;
   work: WorkExperience[];
+}
+
+export interface Award {
+  title: string;
+  organizer?: string;
+  year?: number | string;
 }
 
 export interface Education {
   institution: string;
-  imageUrl: string;
-  period: string;
-  gpa: string;
-  description: string;
+  period?: string;
   degree: string;
-  activities: string[];
+  description?: string;
+  activities?: string[];
+  // Optional; read from the other texts while missing (see lib/resume.ts).
+  type?: "formal" | "course";
+  awards?: Award[];
 }
 
+// Only id, title, and imageUrl are always present in Firestore.
 export interface Project {
-  id?: string;
+  id: string;
   title: string;
-  description: string;
-  category: string;
   imageUrl: string;
-  tags: string[];
-  linkUrl: string;
-  year: string;
+  description?: string | null;
+  category?: string | null;
+  client?: string | null;
+  tags?: string[];
+  linkUrl?: string;
+  year?: Stamp | null;
+  // Shown on the home page, by "order" and then newest first.
+  highlight?: boolean | null;
+  order?: number | null;
+  // "ongoing" while still being built; empty when finished.
+  status?: string | null;
 }
 
-export interface ProjectDetail extends Project {
+export interface ProjectDetail {
   fullDescription?: string;
+  // Image links, or paths in public/ such as "/images/projects/habitly/1.webp".
   gallery?: string[];
+  // A YouTube link.
+  videoUrl?: string;
   role?: string;
-  client?: string;
   duration?: string;
   technologies?: string[];
   features?: string[];

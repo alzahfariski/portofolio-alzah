@@ -1,0 +1,173 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import ExternalLink from "@/components/ExternalLink";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { SITE } from "@/config/site";
+import portrait from "@/public/img/profile.png";
+
+type State = "closed" | "greet" | "card";
+
+// Milliseconds after the island is first seen. The greeting waits for the header intro to end.
+const GREET_AT = 1300;
+const CARD_AT = 2900;
+const CLOSE_AT = 8000;
+
+const MOVE = "transition-all duration-500 ease-spring";
+const ACTION =
+  "pointer-events-auto flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-[background-color,scale] duration-300 ease-spring active:scale-[0.96] focus-visible:outline-white focus-visible:outline-offset-2";
+
+function MailIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="size-4 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="2" y="4" width="20" height="16" rx="3" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
+
+// Beside the process steps the phone is unlocked and shows apps, which the card would cover (see PhoneStage).
+const besideProcess = (element: Element | null) => Boolean(element?.closest("[data-screen]"));
+
+// The phone's Dynamic Island. It shows the name once, opens into a card like an incoming call, and closes;
+// a tap opens the card again. The clock below it moves aside through the "peer" state (see HeroPhone).
+export default function PhoneIsland({ status, label }: { status: string; label: string }) {
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const timers = useRef<number[]>([]);
+  const [state, setState] = useState<State>("closed");
+  const open = state === "card";
+
+  const stopTimers = () => {
+    timers.current.forEach((id) => clearTimeout(id));
+    timers.current = [];
+  };
+
+  useEffect(() => {
+    const element = root.current;
+    if (!element || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const later = (run: () => void, delay: number) => timers.current.push(window.setTimeout(run, delay));
+    // Never close the card under someone's pointer or focus.
+    const close = () => {
+      if (element.matches(":hover") || element.contains(document.activeElement)) later(close, 1000);
+      else setState("closed");
+    };
+    // On phones the hero phone can start below the fold, so wait until the island is on screen.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        later(() => setState("greet"), GREET_AT);
+        later(() => setState(besideProcess(element) ? "closed" : "card"), CARD_AT);
+        later(close, CLOSE_AT);
+      },
+      { threshold: 1 },
+    );
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      stopTimers();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = () => {
+      stopTimers();
+      setState("closed");
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) dismiss();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (root.current?.contains(document.activeElement)) button.current?.focus();
+      dismiss();
+    };
+    // Scrolling on to the process steps closes the card.
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      // After PhoneStage has updated the screen, which it does in a frame requested earlier.
+      frame = requestAnimationFrame(() => {
+        if (besideProcess(root.current)) dismiss();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={root}
+      data-state={state}
+      className={`group peer absolute top-2.5 left-1/2 z-10 h-6 w-20 -translate-x-1/2 data-[state=card]:h-31 data-[state=card]:w-[calc(100%-1rem)] data-[state=greet]:h-9 data-[state=greet]:w-46 ${MOVE}`}
+    >
+      {/* Larger than the closed island, for an easy tap. Clicks beside the links in the card land here too. */}
+      <button
+        ref={button}
+        type="button"
+        aria-label={label}
+        aria-expanded={open}
+        onClick={() => {
+          stopTimers();
+          setState(open ? "closed" : "card");
+        }}
+        className="absolute -inset-2.5 cursor-pointer rounded-[2rem] focus-visible:-outline-offset-4 focus-visible:outline-white"
+      />
+      <div
+        inert={!open}
+        className={`pointer-events-none absolute inset-0 overflow-hidden rounded-[1.125rem] bg-black whitespace-nowrap text-white group-data-[state=card]:rounded-[2rem] ${MOVE}`}
+      >
+        <span
+          className={`absolute top-1 left-1 size-7 overflow-hidden rounded-full group-data-[state=card]:top-3.5 group-data-[state=card]:left-3.5 group-data-[state=card]:size-12 group-data-[state=closed]:opacity-0 ${MOVE}`}
+        >
+          {/* Shifted so the circle frames the head and shoulders. */}
+          <Image
+            src={portrait}
+            alt=""
+            loading="eager"
+            sizes="96px"
+            className="absolute top-0 left-[-19%] w-[135%] max-w-none"
+          />
+        </span>
+        <p
+          className={`absolute top-2 left-13 text-sm leading-5 font-medium group-data-[state=card]:top-4 group-data-[state=card]:left-18.5 group-data-[state=closed]:opacity-0 group-data-[state=closed]:blur-sm ${MOVE}`}
+        >
+          {SITE.name}
+        </p>
+        <div className="opacity-0 transition-opacity duration-200 group-data-[state=card]:opacity-100 group-data-[state=card]:delay-200 group-data-[state=card]:duration-300">
+          <p className="absolute top-9.5 left-18.5 text-xs leading-4 text-white/70 max-[360px]:text-[0.6875rem]">{status}</p>
+          <div className="absolute inset-x-3.5 top-17.5 flex gap-2">
+            <a href={`mailto:${SITE.email}`} className={`${ACTION} bg-white/20 hover:bg-white/30`}>
+              <MailIcon />
+              Email
+            </a>
+            <ExternalLink href={SITE.whatsappUrl} className={`${ACTION} bg-[#34c759] text-ink hover:bg-[#4cd471]`}>
+              <WhatsAppIcon />
+              WhatsApp
+            </ExternalLink>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

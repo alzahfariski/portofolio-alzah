@@ -1,0 +1,130 @@
+{
+  "End-to-End Product Delivery – Full lifecycle dari konsep, UI/UX, hingga deployment aplikasi mobile (Flutter) & web (Next.js, Laravel).": {
+    "en": "Mobile apps (Flutter) and web apps (Next.js, Laravel), from concept and UI/UX to deployment",
+    "id": "Aplikasi mobile (Flutter) dan web (Next.js, Laravel), dari konsep dan UI/UX sampai deployment"
+  },
+  "Rapid Prototyping & Scaling – Arsitektur MVP production-ready dengan komponen modular untuk mempercepat go-to-market.": {
+    "en": "MVPs built from modular parts, ready for production",
+    "id": "MVP dengan komponen modular yang siap dipakai di produksi"
+  },
+  "Performance Engineering – Optimasi aplikasi & infrastruktur untuk loading sub-second dan pengalaman pengguna yang scalable.": {
+    "en": "Faster loading through app and infrastructure optimization",
+    "id": "Optimasi aplikasi dan infrastruktur agar cepat dimuat"
+  },
+  "Technical Integration – API backend, autentikasi aman, dan CI/CD workflow.": {
+    "en": "Backend APIs, secure sign-in, and CI/CD workflows",
+    "id": "API backend, login aman, dan alur CI/CD"
+  },
+  "Strategic Execution – Menerjemahkan kebutuhan bisnis menjadi roadmap teknis yang sesuai standar industri.": {
+    "en": "Business needs turned into a technical roadmap",
+    "id": "Kebutuhan bisnis diterjemahkan menjadi roadmap teknis"
+  },
+  "Built and maintained iOS/Android apps with strong focus on performance and stability.": {
+    "en": "Built and maintained iOS and Android apps, with a focus on performance and stability",
+    "id": "Membangun dan merawat aplikasi iOS dan Android, dengan fokus pada performa dan stabilitas"
+  },
+  "Designed UI/UX flows and implemented features end-to-end.": {
+    "en": "Designed UI/UX flows and built features end to end",
+    "id": "Merancang alur UI/UX dan membangun fitur dari awal sampai akhir"
+  },
+  "Integrated REST APIs, optimized memory/battery usage, and improved responsiveness.": {
+    "en": "Integrated REST APIs, reduced memory and battery use, and improved responsiveness",
+    "id": "Mengintegrasikan REST API, menghemat memori dan baterai, dan meningkatkan responsivitas"
+  },
+  "Published and maintained apps on Play Store & App Store.": {
+    "en": "Published and maintained apps on the Play Store and App Store",
+    "id": "Merilis dan merawat aplikasi di Play Store dan App Store"
+  },
+  "Developed mobile app using Flutter and Laravel": {
+    "en": "Developed a mobile app using Flutter and Laravel",
+    "id": "Mengembangkan aplikasi mobile dengan Flutter dan Laravel"
+  },
+  "Bachelor of Computer Science (S.Kom)": {
+    "en": "Bachelor of Computer Science (S.Kom)",
+    "id": "Sarjana Komputer (S.Kom)"
+  },
+  "information systems study program": {
+    "en": "Information Systems",
+    "id": "Sistem Informasi"
+  },
+  "1st UI/UX Design": {
+    "en": "1st place, UI/UX Design",
+    "id": "Juara 1 UI/UX Design"
+  },
+  "Best Innovation and Impact Mobile App": {
+    "en": "Best Innovation and Impact, Mobile App",
+    "id": "Inovasi dan Dampak Terbaik, Aplikasi Mobile"
+  },
+  "Teaching Assistant (3 Courses)": {
+    "en": "Teaching assistant for 3 courses",
+    "id": "Asisten dosen untuk 3 mata kuliah"
+  },
+  "Founder, Campus Community (TECHNIS)": {
+    "en": "Founder of the campus community TECHNIS",
+    "id": "Pendiri komunitas kampus TECHNIS"
+  },
+  "Online Course": {
+    "en": "Online course",
+    "id": "Kursus online"
+  },
+  "Live Online Course": {
+    "en": "Live online course",
+    "id": "Kursus online langsung"
+  },
+  "Led client relationships, managed project requirements, and delivered tailored technology solutions.": {
+    "en": "Led client relationships, managed project requirements, and delivered tailored technology solutions",
+    "id": "Menangani hubungan klien dan kebutuhan proyek, serta menghadirkan solusi teknologi yang sesuai"
+  },
+  "Directed team coordination, task delegation, and project execution.": {
+    "en": "Directed team coordination, task delegation, and project execution",
+    "id": "Memimpin koordinasi tim, pembagian tugas, dan pelaksanaan proyek"
+  },
+  "Oversaw end-to-end software development, from planning and architecture to deployment.": {
+    "en": "Oversaw end-to-end software development, from planning and architecture to deployment",
+    "id": "Mengawasi pengembangan software dari perencanaan dan arsitektur sampai deployment"
+  },
+  "Managed technical strategy, product development, and overall technology operations.": {
+    "en": "Managed technical strategy, product development, and overall technology operations",
+    "id": "Mengelola strategi teknis, pengembangan produk, dan operasional teknologi"
+  },
+  "Designed intuitive UI/UX to improve usability and user experience.": {
+    "en": "Designed intuitive UI/UX to improve usability and user experience",
+    "id": "Merancang UI/UX yang intuitif agar aplikasi mudah dan nyaman digunakan"
+  },
+  "Optimized app performance, memory, and battery consumption.": {
+    "en": "Optimized app performance, memory, and battery consumption",
+    "id": "Mengoptimalkan performa aplikasi serta pemakaian memori dan baterai"
+  },
+  "Improved app reliability through API and network optimization.": {
+    "en": "Improved app reliability through API and network optimization",
+    "id": "Meningkatkan keandalan aplikasi lewat optimasi API dan jaringan"
+  },
+  "Built maintainable and scalable mobile application architectures.": {
+    "en": "Built maintainable and scalable mobile application architectures",
+    "id": "Membangun arsitektur aplikasi mobile yang mudah dirawat dan dikembangkan"
+  },
+  "Developed integrated solutions covering mobile apps, backend, and admin panels.": {
+    "en": "Developed integrated solutions covering mobile apps, backend, and admin panels",
+    "id": "Mengembangkan solusi terintegrasi: aplikasi mobile, backend, dan panel admin"
+  },
+  "Optimized APIs, databases, and backend performance.": {
+    "en": "Optimized APIs, databases, and backend performance",
+    "id": "Mengoptimalkan API, database, dan performa backend"
+  },
+  "Built intuitive CMS and admin panels to improve operational efficiency.": {
+    "en": "Built intuitive CMS and admin panels to improve operational efficiency",
+    "id": "Membangun CMS dan panel admin yang intuitif agar operasional lebih efisien"
+  },
+  "Implemented secure authentication, access control, and system integrations.": {
+    "en": "Implemented secure authentication, access control, and system integrations",
+    "id": "Menerapkan autentikasi aman, kontrol akses, dan integrasi sistem"
+  },
+  "UNISSULA National Event": {
+    "en": "UNISSULA National Event",
+    "id": "Tingkat nasional, UNISSULA"
+  },
+  "PROXOCORIS National Event": {
+    "en": "PROXOCORIS National Event",
+    "id": "Tingkat nasional, PROXOCORIS"
+  }
+}
