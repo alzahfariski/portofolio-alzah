@@ -32,18 +32,18 @@ export default async function ProjectsPage({ params }: Props) {
 
   return (
     <div className="container-page pt-10 pb-24 md:pt-16 md:pb-36">
-      <h1 className="mb-12 text-[clamp(2.625rem,6.4vw,5.5rem)] leading-[1.02] tracking-[-0.04em] md:mb-16">
-        {TEXT[lang].projects.title}
-      </h1>
+      <h1 className="text-[clamp(3rem,8vw,7rem)] leading-none tracking-[-0.045em]">{TEXT[lang].projects.title}</h1>
+      <p className="mt-5 mb-10 max-w-[32rem] text-lg text-muted md:mt-7 md:mb-14 md:text-xl">{TEXT[lang].projects.lead}</p>
       <ProjectGallery
         lang={lang}
-        projects={projects.map(({ id, title, imageUrl, category, client, year }) => ({
+        projects={projects.map(({ id, title, imageUrl, category, client, year, status }) => ({
           id,
           title,
           imageUrl,
           category,
           client,
           year,
+          status,
         }))}
       />
     </div>

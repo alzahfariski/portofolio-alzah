@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import ExternalLink from "@/components/ExternalLink";
+import OngoingBadge from "@/components/OngoingBadge";
 import ProjectImage from "@/components/ProjectImage";
+import ProjectVideo from "@/components/ProjectVideo";
 import { SITE } from "@/config/site";
 import { getProjectDetail, getProjects } from "@/lib/firestore";
-import { firstSentence, formatYear, tidy } from "@/lib/format";
+import { firstSentence, formatYear, isOngoing, tidy } from "@/lib/format";
 import { alternates, DEFAULT_LANG, LOCALE, localPath, TEXT, toLang } from "@/lib/i18n";
+import { youtubeId } from "@/lib/youtube";
 
 export const revalidate = 3600;
 
@@ -42,21 +45,40 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 }
 
+const BUTTON = "inline-flex min-h-13 items-center rounded-full px-7 font-medium transition-colors";
+
+// The title stays in view beside its content, like on the home page.
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={`${id}-title`} className="grid gap-6 md:grid-cols-12 md:gap-8">
+      <h2 id={`${id}-title`} className="text-3xl md:sticky md:top-30 md:col-span-4 md:self-start md:text-[2.75rem]">
+        {title}
+      </h2>
+      <div className="md:col-span-8">{children}</div>
+    </section>
+  );
+}
+
 export default async function ProjectPage(props: Props) {
   const { lang, project } = await findProject(props);
-  const detail = await getProjectDetail(project.id, lang);
+  const [detail, projects] = await Promise.all([getProjectDetail(project.id, lang), getProjects(lang)]);
   const t = TEXT[lang].project;
 
-  const description = tidy(detail?.fullDescription || project.description || "", lang);
+  const lead = tidy(firstSentence(project.description), lang);
+  const about = tidy(detail?.fullDescription || project.description || "", lang);
   // Some linkUrl values in Firestore are only placeholder text ("project").
   const link = project.linkUrl?.startsWith("https://") ? project.linkUrl : null;
+  const videoId = youtubeId(detail?.videoUrl);
+  const gallery = detail?.gallery ?? [];
+  const features = detail?.features ?? [];
+  const technologies = detail?.technologies ?? [];
+  const next = projects[(projects.findIndex(({ id }) => id === project.id) + 1) % projects.length];
+  const ongoing = isOngoing(project);
   const facts = [
     { label: t.client, value: project.client },
     { label: t.role, value: detail?.role },
-    { label: t.category, value: project.category },
     { label: t.duration, value: detail?.duration },
-    { label: t.year, value: formatYear(project.year) },
-    { label: t.technology, value: detail?.technologies?.map((item) => tidy(item, lang)).join(", ") },
+    { label: ongoing ? t.started : t.year, value: formatYear(project.year) },
   ].filter((fact) => fact.value);
 
   return (
@@ -67,71 +89,128 @@ export default async function ProjectPage(props: Props) {
       >
         ← {t.back}
       </Link>
-      <h1 className="mt-6 max-w-5xl text-[clamp(2.375rem,5.6vw,4.75rem)] leading-[1.04] tracking-[-0.04em]">
-        {project.title}
-      </h1>
-      <div className="mx-auto my-10 max-w-3xl md:my-14">
-        <ProjectImage
-          src={project.imageUrl}
-          alt={t.preview(project.title)}
-          sizes="(max-width: 768px) 100vw, 768px"
-          preload
-        />
-      </div>
-      <div className="grid gap-12 border-t border-ink pt-10 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4">
-          <dl className="grid grid-cols-[6.5rem_1fr] gap-y-3 text-[0.9375rem]">
-            {facts.map((fact) => (
-              <div key={fact.label} className="contents">
-                <dt className="text-muted">{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {link && (
-            <ExternalLink
-              href={link}
-              className="mt-8 inline-flex min-h-12 items-center bg-ink px-7 font-medium text-white transition-colors hover:bg-black/75"
-            >
-              {t.open}
-            </ExternalLink>
+      <header className="mt-6 grid gap-10 md:mt-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="lg:col-span-7 lg:pr-10">
+          <div className="flex flex-wrap items-center gap-3 text-muted">
+            {project.category && <p>{project.category}</p>}
+            {ongoing && <OngoingBadge lang={lang} />}
+          </div>
+          <h1 className="mt-4 text-[clamp(2.625rem,5.8vw,5rem)] leading-[1.02] tracking-[-0.045em]">{project.title}</h1>
+          {lead && <p className="mt-6 max-w-[36rem] text-lg text-muted md:mt-8 md:text-xl md:leading-relaxed">{lead}</p>}
+          {ongoing && (
+            <p className="mt-6 max-w-[36rem] border-l-2 border-[#34c759] pl-4 text-[0.9375rem] leading-relaxed">{t.ongoingNote}</p>
+          )}
+          {technologies.length > 0 && (
+            <ul aria-label={t.technology} className="mt-6 flex flex-wrap gap-2 md:mt-8">
+              {technologies.map((name) => (
+                <li key={name} className="rounded-full bg-[#f2f2f7] px-3.5 py-1.5 text-sm font-medium">
+                  {tidy(name, lang)}
+                </li>
+              ))}
+            </ul>
+          )}
+          {(link || videoId) && (
+            <div className="mt-8 flex flex-wrap gap-3 md:mt-10">
+              {link && (
+                <ExternalLink href={link} className={`${BUTTON} bg-ink text-white hover:bg-black/75`}>
+                  {t.open}
+                </ExternalLink>
+              )}
+              {videoId && (
+                <a href="#video" className={`${BUTTON} bg-[#f2f2f7] hover:bg-[#e5e5ea]`}>
+                  {t.watch}
+                </a>
+              )}
+            </div>
           )}
         </div>
-        <div className="md:col-span-7 md:col-start-6">
-          {description && <p className="text-lg whitespace-pre-line md:text-xl md:leading-relaxed">{description}</p>}
-          {detail?.features && detail.features.length > 0 && (
-            <section className="mt-14">
-              <h2 className="text-2xl">{t.features}</h2>
-              <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-                {detail.features.map((feature) => (
-                  <li key={feature} className="border-t border-line py-3">
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+        <div className="lg:col-span-5">
+          <ProjectImage
+            lang={lang}
+            src={project.imageUrl}
+            alt={t.preview(project.title)}
+            sizes="(max-width: 1024px) 100vw, 480px"
+            preload
+            className="mx-auto max-w-[34rem] rounded-3xl md:rounded-[2rem]"
+          />
         </div>
-      </div>
-      {detail?.gallery && detail.gallery.length > 0 && (
-        <section className="mt-20 md:mt-28">
-          <h2 className="text-2xl">{t.gallery}</h2>
-          <ul className="mt-8 grid items-start gap-8 sm:grid-cols-2">
-            {detail.gallery.map((src, index) => (
-              <li key={src} className="border border-line">
-                <Image
-                  src={src}
-                  alt={t.screen(project.title, index + 1)}
-                  width={1200}
-                  height={800}
-                  sizes="(max-width: 640px) 100vw, 600px"
-                  className="h-auto w-full"
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
+      </header>
+      {facts.length > 0 && (
+        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-8 md:mt-20 md:auto-cols-fr md:grid-flow-col md:grid-cols-none md:py-10">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="text-[0.9375rem] text-muted">{fact.label}</dt>
+              <dd className="mt-1.5 leading-snug font-medium md:text-lg">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
+      <div className="mt-20 space-y-20 md:mt-32 md:space-y-36">
+        {videoId && (
+          <section id="video" aria-labelledby="video-title">
+            <h2 id="video-title" className="mb-6 text-3xl md:mb-10 md:text-[2.75rem]">
+              {t.video}
+            </h2>
+            <ProjectVideo
+              lang={lang}
+              title={project.title}
+              videoId={videoId}
+              sizes="(max-width: 1280px) 100vw, 1184px"
+              className="rounded-3xl md:rounded-[2rem]"
+            />
+          </section>
+        )}
+        {about && about !== lead && (
+          <Section id="about" title={t.about}>
+            <p className="text-lg whitespace-pre-line md:text-[1.375rem] md:leading-[1.6]">{about}</p>
+          </Section>
+        )}
+        {features.length > 0 && (
+          <Section id="features" title={ongoing ? t.plannedFeatures : t.features}>
+            <ul className="grid gap-x-8 sm:grid-cols-2">
+              {features.map((feature) => (
+                <li key={feature} className="border-t border-line py-4 md:py-5 md:text-lg">
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+        {gallery.length > 0 && (
+          <section aria-labelledby="gallery-title">
+            <h2 id="gallery-title" className="mb-6 text-3xl md:mb-10 md:text-[2.75rem]">
+              {t.gallery}
+            </h2>
+            <ul className={`grid gap-3 sm:grid-cols-2 md:gap-6 ${gallery.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}>
+              {gallery.map((src, index) => (
+                <li key={src}>
+                  <ProjectImage
+                    lang={lang}
+                    src={src}
+                    alt={t.screen(project.title, index + 2)}
+                    sizes="(max-width: 640px) 100vw, 580px"
+                    className="rounded-3xl md:rounded-[2rem]"
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {next.id !== project.id && (
+          <Link
+            href={localPath(lang, `/project/${next.id}`)}
+            className="group grid grid-cols-[1fr_6rem] items-center gap-6 rounded-3xl bg-[#f2f2f7] p-6 md:grid-cols-[1fr_12rem] md:rounded-[2rem] md:p-10"
+          >
+            <span>
+              <span className="text-[0.9375rem] text-muted">{t.next}</span>
+              <span className="mt-2 block text-2xl leading-tight font-medium tracking-[-0.03em] text-balance decoration-1 underline-offset-[0.2em] group-hover:underline md:text-5xl">
+                {next.title}
+              </span>
+            </span>
+            <ProjectImage lang={lang} src={next.imageUrl} alt="" sizes="200px" className="rounded-2xl bg-white" />
+          </Link>
+        )}
+      </div>
     </article>
   );
 }

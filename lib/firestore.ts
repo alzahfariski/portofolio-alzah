@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { collection, doc, getDoc, getDocs, Timestamp } from "firebase/firestore";
-import { IMAGE_OVERRIDES } from "@/config/site";
+import { IMAGE_HOSTS, IMAGE_OVERRIDES } from "@/config/site";
 import snapshotProjects from "@/data/projects-live.json";
 import translations from "@/data/translations.json";
 import { sampleEducations, sampleExperiences } from "@/fixtures/sample-data";
@@ -38,9 +38,11 @@ function localize<T>(value: T, lang: Lang): T {
   return translate(value) as T;
 }
 
-// Turns Timestamps into plain objects that can be passed to Client Components.
+// Turns Timestamps into plain objects that can be passed to Client Components, and drops stray spaces and line breaks
+// around texts pasted into the Firestore console.
 function serialize(value: unknown): unknown {
   if (value instanceof Timestamp) return { seconds: value.seconds, nanoseconds: value.nanoseconds };
+  if (typeof value === "string") return value.trim();
   if (Array.isArray(value)) return value.map(serialize);
   if (value && typeof value === "object") {
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, serialize(item)]));
@@ -73,16 +75,44 @@ export async function getEducation(lang: Lang): Promise<Education[]> {
   return localize(await readCollection<Education>("educations", sampleEducations), lang);
 }
 
+// The category filter needs one spelling for each category.
+const CATEGORIES = ["Mobile App", "WebApp", "Website"];
+
+function fixCategory(category?: string | null) {
+  const key = category?.replace(/\s/g, "").toLowerCase();
+  return CATEGORIES.find((item) => item.replace(/\s/g, "").toLowerCase() === key) ?? category;
+}
+
+const isLocal = (url: string) => /^\/(?!\/)/.test(url);
+
+// Only these can be shown by next/image; for anything else the default picture is shown (see SafeImage).
+function isAllowed(url: string): boolean {
+  return isLocal(url) || (URL.canParse(url) && new URL(url).protocol === "https:" && IMAGE_HOSTS.includes(new URL(url).hostname));
+}
+
 // All projects, newest first; projects without a date go last.
 export const getProjects = cache(async (lang: Lang): Promise<Project[]> => {
   const projects = localize(await readCollection("projects", snapshotProjects as Project[]), lang);
   return projects
-    .map((project) => ({ ...project, imageUrl: IMAGE_OVERRIDES[project.id] ?? project.imageUrl }))
+    .map((project) => {
+      const imageUrl = IMAGE_OVERRIDES[project.id] ?? project.imageUrl ?? "";
+      return { ...project, category: fixCategory(project.category), imageUrl: isAllowed(imageUrl) ? imageUrl : "" };
+    })
     .sort((a, b) => (b.year?.seconds ?? 0) - (a.year?.seconds ?? 0));
 });
 
-// Google image links can expire and turn into HTML pages; those are not shown.
+// The highlighted projects, for the home page; the newest ones if none is highlighted.
+export async function getFeaturedProjects(lang: Lang): Promise<Project[]> {
+  const projects = await getProjects(lang);
+  const highlights = projects.filter((project) => project.highlight === true);
+  if (highlights.length === 0) return projects.slice(0, 4);
+  return highlights.sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER));
+}
+
+// Google image links can expire and turn into HTML pages; those are not shown. Paths in public/ always are.
 async function isImage(url: string): Promise<boolean> {
+  if (!isAllowed(url)) return false;
+  if (isLocal(url)) return true;
   try {
     const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(TIMEOUT_MS) });
     return response.ok && (response.headers.get("content-type") ?? "").startsWith("image/");

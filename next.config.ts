@@ -1,13 +1,10 @@
 import type { NextConfig } from "next";
+import { IMAGE_HOSTS } from "./config/site";
 
 const nextConfig: NextConfig = {
   images: {
-    // Project images come from URLs in Firestore (third-party hosts).
-    remotePatterns: [
-      { protocol: "https", hostname: "lh3.googleusercontent.com" },
-      { protocol: "https", hostname: "media.licdn.com" },
-      { protocol: "https", hostname: "upload.wikimedia.org" },
-    ],
+    // Project images come from URLs in Firestore (third-party hosts); i.ytimg.com has the YouTube thumbnails.
+    remotePatterns: [...IMAGE_HOSTS, "i.ytimg.com"].map((hostname) => ({ protocol: "https" as const, hostname })),
     formats: ["image/avif", "image/webp"],
   },
   // English is served without a prefix, Indonesian under /id.

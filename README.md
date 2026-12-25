@@ -29,7 +29,9 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 | What to change | Where |
 | --- | --- |
 | Name, role, contact details, CV link | `config/site.ts` |
-| Featured projects on the home page | `FEATURED_IDS` in `config/site.ts` |
+| Featured projects on the home page | Firestore: `highlight` (true) and `order` in `projects` |
+| Projects still being built | Firestore: `status` = `ongoing` in `projects` |
+| Project images and YouTube video | Firestore: `gallery` and `videoUrl` in `projectDetails` |
 | Projects and their details | Firestore: `projects`, `projectDetails` |
 | Experience and education | Firestore: `experiences`, `educations` |
 | Interface text, both languages | `lib/i18n.ts` |
@@ -54,4 +56,4 @@ The Indonesian site shows Firestore text as written; the English site shows its 
 
 ## Local data copy
 
-`data/projects-live.json` and `fixtures/sample-data.ts` are copies of the public data as of 21 Nov 2026. They are used automatically when Firestore cannot be read, or on purpose with `SAMPLE_DATA=1 npm run build`.
+`data/projects-live.json` (25 Dec 2026) and `fixtures/sample-data.ts` (21 Nov 2026) are copies of the public data. They are used automatically when Firestore cannot be read, or on purpose with `SAMPLE_DATA=1 npm run build`.

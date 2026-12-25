@@ -1,5 +1,5 @@
 import type { Lang } from "./i18n";
-import type { Stamp } from "./types";
+import type { Project, Stamp } from "./types";
 
 // Firestore dates are stored as midnight Jakarta time, so they must be read in the same time zone.
 // Read as UTC, 1 January becomes 31 December of the previous year.
@@ -44,6 +44,10 @@ export function tidy(text: string, lang: Lang): string {
     /\bBengkulu University\b/g,
     UNIVERSITY[lang],
   );
+}
+
+export function isOngoing(project: Pick<Project, "status">): boolean {
+  return project.status?.toLowerCase() === "ongoing";
 }
 
 export function firstSentence(text?: string | null): string {

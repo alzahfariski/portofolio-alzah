@@ -29,8 +29,13 @@ export const SITE = {
   ctaLabel: { en: "Work with me", id: "Ajak kerja sama" },
 } as const;
 
-// Projects featured on the home page, in order. Values are document ids in the Firestore "projects" collection.
-export const FEATURED_IDS = ["habitly", "VazkwOHOyfRXpk5CM5qP", "elator", "selim"];
+// Sites that project images may come from. Images from anywhere else are not shown in galleries.
+export const IMAGE_HOSTS = [
+  "lh3.googleusercontent.com",
+  "media.licdn.com",
+  "upload.wikimedia.org",
+  "firebasestorage.googleapis.com",
+];
 
 // Replacements for Firestore images. The originals of these two projects show people's names and emails,
 // so crops without personal data are used instead.

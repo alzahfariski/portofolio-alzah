@@ -225,6 +225,30 @@
   --behind: calc(-50% - var(--phone-gap) - var(--phone-w) / 2);
 }
 
+/* A card in a stack (see ProjectStack). Set --index and --count. The margins make all cards leave together at the end. */
+@utility stack-card {
+  --peek: 0.75rem;
+  --stack-top: 5rem;
+  --stack-bottom: 5.5rem;
+  position: sticky;
+  top: calc(
+    min(var(--stack-top), 100dvh - var(--stack-h, 0px) - var(--stack-bottom) - (var(--count) - 1) * var(--peek)) +
+      var(--index) * var(--peek)
+  );
+  min-height: var(--stack-h, 0);
+  margin-bottom: calc((var(--count) - 1 - var(--index)) * var(--peek));
+
+  &:not(:last-child) {
+    margin-bottom: calc(12vh + (var(--count) - 1 - var(--index)) * var(--peek));
+  }
+
+  @media (width >= 40rem) {
+    --peek: 1rem;
+    --stack-top: 6.5rem;
+    --stack-bottom: 1.5rem;
+  }
+}
+
 /* Glass surfaces inside the phone's apps. */
 @utility panel {
   background: linear-gradient(160deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.06) 65%);

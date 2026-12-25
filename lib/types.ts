@@ -51,11 +51,19 @@ export interface Project {
   tags?: string[];
   linkUrl?: string;
   year?: Stamp | null;
+  // Shown on the home page, by "order" and then newest first.
+  highlight?: boolean | null;
+  order?: number | null;
+  // "ongoing" while still being built; empty when finished.
+  status?: string | null;
 }
 
 export interface ProjectDetail {
   fullDescription?: string;
+  // Image links, or paths in public/ such as "/images/projects/habitly/1.webp".
   gallery?: string[];
+  // A YouTube link.
+  videoUrl?: string;
   role?: string;
   duration?: string;
   technologies?: string[];
