@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { collection, doc, getDoc, getDocs, Timestamp } from "firebase/firestore";
-import { IMAGE_HOSTS, IMAGE_OVERRIDES } from "@/config/site";
+import { IMAGE_HOSTS } from "@/config/site";
 import snapshotProjects from "@/data/projects-live.json";
 import translations from "@/data/translations.json";
 import { sampleEducations, sampleExperiences } from "@/fixtures/sample-data";
@@ -95,7 +95,7 @@ export const getProjects = cache(async (lang: Lang): Promise<Project[]> => {
   const projects = localize(await readCollection("projects", snapshotProjects as Project[]), lang);
   return projects
     .map((project) => {
-      const imageUrl = IMAGE_OVERRIDES[project.id] ?? project.imageUrl ?? "";
+      const imageUrl = project.imageUrl ?? "";
       return { ...project, category: fixCategory(project.category), imageUrl: isAllowed(imageUrl) ? imageUrl : "" };
     })
     .sort((a, b) => (b.year?.seconds ?? 0) - (a.year?.seconds ?? 0));

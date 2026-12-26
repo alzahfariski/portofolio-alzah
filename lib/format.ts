@@ -34,6 +34,8 @@ const SPELLING: [RegExp, string][] = [
   [/\bIos\b/g, "iOS"],
   [/\bFIrebase\b/g, "Firebase"],
   [/\bNextJS\b/gi, "Next.js"],
+  [/\bflutter\b/g, "Flutter"],
+  [/\bRest API\b/g, "REST API"],
   [/\bAttandance\b/g, "Attendance"],
 ];
 
