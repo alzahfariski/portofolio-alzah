@@ -37,13 +37,6 @@ export const IMAGE_HOSTS = [
   "firebasestorage.googleapis.com",
 ];
 
-// Replacements for Firestore images. The originals of these two projects show people's names and emails,
-// so crops without personal data are used instead.
-export const IMAGE_OVERRIDES: Record<string, string> = {
-  elator: "/images/projects/elator.webp",
-  selim: "/images/projects/selim.webp",
-};
-
 // Logos of employers and schools, by their name in Firestore. Kept in the project because the "imageUrl" links there
 // (Google Drive previews, LinkedIn) expire. Names without an entry show no logo.
 export const LOGOS: Record<string, string> = {
